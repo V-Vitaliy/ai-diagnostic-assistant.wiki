@@ -11,7 +11,7 @@ Wybrać minimalny, ale kompletny zestaw funkcji, który rozwiązuje kluczowy pro
 **MUST HAVE** – absolutnie konieczne do przetestowania hipotez i realizacji głównego scenariusza.  
 **SHOULD HAVE** – podnosi wartość MVP, ale nie jest krytyczne.  
 **COULD HAVE** – opcjonalne dodatki, odkładane na później.  
-**WON’T HAVE (na MVP)** – zbyt kosztowne, zbyt skomplikowane, niepotrzebne na tym etapie.
+**WON’T HAVE YET (na MVP)** – zbyt kosztowne, zbyt skomplikowane, niepotrzebne na tym etapie.
 
 ---
 
@@ -37,7 +37,7 @@ Wybrać minimalny, ale kompletny zestaw funkcji, który rozwiązuje kluczowy pro
 - Ulepszone modele personalizacji  
 - Minimalne statystyki użycia offline  
 
-### WON’T HAVE (na MVP – odłożone)
+### WON'T HAVE YET (na MVP – odłożone)
 - Integracja z HIS  
 - Zaawansowane workflow kliniczne  
 - Rozbudowany panel administracyjny  
@@ -55,14 +55,7 @@ Wybrać minimalny, ale kompletny zestaw funkcji, który rozwiązuje kluczowy pro
 - Podstawowe bezpieczeństwo: szyfrowanie + brak zapisu danych  
 - Tryb prywatny  
 - Lokalna historia zapytań  
-- Podstawowa personalizacja kontekstowa  
-
-**MVP nie zawiera:**  
-- Integracji z HIS  
-- Dashboardów  
-- Zaawansowanego triage klinicznego (tylko podstawowe wskazówki)  
-- Eksportów, PDF, paneli zarządczych  
-- Zaawansowanego logowania i SSO  
+- Podstawowa personalizacja kontekstowa 
 
 ---
 
