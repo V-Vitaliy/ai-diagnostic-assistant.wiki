@@ -45,7 +45,7 @@ Brakuje jednego miejsca, które dostarcza krótką interpretację, podstawowy tr
 
 ---
 
-# **TO DO LATER (celowo niewłączone do MVP)**
+# **Сele na przyszłość**
 
 1. Integracje z systemami medycznymi (HIS, RIS, PACS).
 2. Rozszerzona warstwa bezpieczeństwa i ochrony danych.
@@ -69,7 +69,7 @@ Brakuje jednego miejsca, które dostarcza krótką interpretację, podstawowy tr
 
 # **Kryteria sukcesu MVP**
 
-1. Czas uzyskania pierwszej odpowiedzi ≤ 60 sekund.
+1. Czas uzyskania pierwszej odpowiedzi ≤ 5 minut.
 2. 70% użytkowników ocenia odpowiedź jako „czytelną”.
 3. Użytkownik rozumie, że system nie stawia diagnozy i nie przetwarza dokumentacji medycznej.
 4. Liczba dopytań wynikających z niejasności odpowiedzi maleje o ≥30%.
@@ -89,6 +89,5 @@ Brakuje jednego miejsca, które dostarcza krótką interpretację, podstawowy tr
 
 * **Jedno wejście do systemu** — uproszczony czat bez obciążającej warstwy nawigacyjnej.
 * **Jeden szablon odpowiedzi** — objawy → interpretacja → triage → ograniczenia → kolejne kroki.
-* **Zasada minimalizacji danych** — sesja tymczasowa, brak gromadzenia wrażliwych informacji.
 * **Charakter edukacyjny** — system działa jak filtr i porządkujący asystent.
 
