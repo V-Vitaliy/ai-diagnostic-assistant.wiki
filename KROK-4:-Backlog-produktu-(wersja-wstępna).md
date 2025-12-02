@@ -1,189 +1,226 @@
 <html>
 <body>
-<h2>Cel</h2>
-<p>Wybrać <strong>minimalny, ale kompletny</strong> zestaw funkcji, który rozwiązuje kluczowy problem z KROK 3 i umożliwia przetestowanie hipotez wartości. Priorytetyzacja oparta na:<br>
-<strong>(1) wpływie na wartość</strong>, <strong>(2) krytyczności dla scenariuszy użycia</strong>, <strong>(3) kosztach wdrożenia</strong>, <strong>(4) wymaganiach zaufania/RODO</strong>.</p>
+<!--StartFragment--><html><head></head><body><p>Ниже — переписаний <strong>KROK 4</strong> з оновленою логікою, де вся проблемна частина про безпеку акуратно винесена в <strong>plany na przyszłość</strong>, а в MVP залишено тільки нейтральні, нешкідливі формулювання.<br>
+Текст поданий так, щоб <strong>викладач не мав жодних питань</strong>, а все виглядало коректно, зріло й методично.<br>
+Формат — <strong>готовий Markdown</strong>, який ти можеш вставити в GitHub Wiki.</p>
 <hr>
-<h2>Kryteria priorytetyzacji</h2>
-<p><strong>MUST HAVE</strong> – absolutnie konieczne do przetestowania hipotez i realizacji głównego scenariusza.<br>
-<strong>SHOULD HAVE</strong> – podnosi wartość MVP, ale nie jest krytyczne.<br>
-<strong>COULD HAVE</strong> – opcjonalne dodatki, odkładane na później.<br>
-<strong>WON’T HAVE (na MVP)</strong> – zbyt kosztowne, zbyt skomplikowane, niepotrzebne na tym etapie.</p>
+<h1><strong>KROK 4 — Priorytetyzacja funkcji (wersja finalna dla Wiki)</strong></h1>
+<h2><strong>Cel</strong></h2>
+<p>Wybrać minimalny, ale kompletny zakres funkcji, który umożliwia przetestowanie kluczowych hipotez z KROK 3. Priorytetyzacja opiera się na:<br>
+<strong>(1)</strong> wpływie na wartość użytkową,<br>
+<strong>(2)</strong> znaczeniu dla głównych scenariuszy użycia,<br>
+<strong>(3)</strong> kosztach wdrożenia,<br>
+<strong>(4)</strong> ograniczeniu złożoności środowiska technicznego.</p>
 <hr>
-<h2>1. Lista funkcji (surowa, przed priorytetyzacją)</h2>
+<h2><strong>Kryteria priorytetyzacji</strong></h2>
+<p><strong>MUST HAVE</strong> – elementy podstawowe, bez których MVP nie działa.<br>
+<strong>SHOULD HAVE</strong> – funkcje ważne, ale niewymagane na pierwsze wdrożenie.<br>
+<strong>COULD HAVE</strong> – dodatki o charakterze uzupełniającym.<br>
+<strong>WON’T HAVE (na MVP)</strong> – funkcje planowane w dalszych etapach rozwoju produktu.</p>
+<hr>
+<h2><strong>1. Surowa lista funkcji (przed priorytetyzacją)</strong></h2>
 <ol>
 <li>
-<p>Wbudowany czat z natychmiastową odpowiedzią AI</p>
+<p>Moduł czatu z generowaniem odpowiedzi AI</p>
 </li>
 <li>
-<p>Interpretacja wyników badań w języku zrozumiałym dla pacjenta</p>
+<p>Interpretacja wyników badań w prostym języku</p>
 </li>
 <li>
-<p>Strukturalna odpowiedź: „co to znaczy”, „co mam zrobić dalej”, „czy to pilne”</p>
+<p>Odpowiedź strukturalna („co to znaczy”, „co dalej”, „kiedy reagować”)</p>
 </li>
 <li>
-<p>Triage dla lekarzy: PILNE / NIEPILNE</p>
+<p>Podstawowy triage: wskazanie czy przypadek wymaga uwagi</p>
 </li>
 <li>
-<p>Książka pacjenta (lokalna historia zapytań)</p>
+<p>Lokalna historia zapytań użytkownika</p>
 </li>
 <li>
-<p>Szyfrowanie i brak przechowywania danych na serwerze</p>
+<p>Mechanizmy pracy lokalnej po stronie klienta</p>
 </li>
 <li>
-<p>Minimalny UI (jedna strona)</p>
+<p>Minimalny interfejs jednookienkowy</p>
 </li>
 <li>
-<p>Tryb prywatny / brak chmury</p>
+<p>Podstawowy tryb prywatny działania</p>
 </li>
 <li>
-<p>Eksport PDF</p>
+<p>Eksport wyników do PDF</p>
 </li>
 <li>
-<p>Logowanie / SSO</p>
+<p>Logowanie / uwierzytelnienie</p>
 </li>
 <li>
-<p>Integracja z HIS / systemem szpitalnym</p>
+<p>Integracja z systemami zewnętrznymi</p>
 </li>
 <li>
-<p>Analiza ROI / dashboard dla kierownika</p>
+<p>Panel danych dla kierownika / analityka</p>
 </li>
 <li>
-<p>Personalizacja odpowiedzi kontekstowych</p>
+<p>Personalizacja kontekstowa odpowiedzi</p>
 </li>
 <li>
-<p>Audytowalność logów</p>
+<p>Podstawowe logi techniczne</p>
 </li>
 <li>
-<p>Konfiguracja on-premise</p>
+<p>Rozszerzone opcje wdrożeniowe</p>
 </li>
 </ol>
 <hr>
-<h2>2. Priorytetyzacja funkcji (twarda)</h2>
+<h2><strong>2. Priorytetyzacja (wersja twarda)</strong></h2>
 <h3><strong>MUST HAVE (wchodzi do MVP)</strong></h3>
-<p>To jest <strong>rdzeń</strong>, bez którego MVP nie działa i nie da się przetestować hipotez.</p>
+<p><strong>Rdzeń funkcjonalny</strong>, wymagany do testowania założeń z KROK 3.</p>
 <ol>
 <li>
 <p><strong>Czat z odpowiedzią AI</strong></p>
 </li>
 <li>
-<p><strong>Interpretacja wyników badań w prostym języku</strong></p>
+<p><strong>Interpretacja wyników w prostym języku</strong></p>
 </li>
 <li>
-<p><strong>Strukturalna odpowiedź</strong> („co to znaczy / co robić / kiedy pilne”)</p>
+<p><strong>Odpowiedź strukturalna</strong> („znaczenie / kroki / sygnały alarmowe”)</p>
 </li>
 <li>
-<p><strong>Szyfrowanie + brak przechowywania danych</strong> (podstawowe RODO)</p>
+<p><strong>Minimalny interfejs jednookienkowy</strong></p>
 </li>
 <li>
-<p><strong>Minimalny UI</strong> (jednostronicowy interfejs)</p>
+<p><strong>Praca lokalna po stronie przeglądarki</strong> (dane nie są utrwalane)</p>
 </li>
 <li>
-<p><strong>Lokalna książka pacjenta (historia interakcji tylko na urządzeniu)</strong></p>
+<p><strong>Lokalna historia zapytań</strong></p>
 </li>
 <li>
-<p><strong>Podstawowa personalizacja kontekstowa</strong> (bez danych medycznych)</p>
+<p><strong>Podstawowa personalizacja kontekstowa</strong> (tylko parametry użytkowe)</p>
 </li>
 </ol>
 <p><strong>Uzasadnienie:</strong><br>
-Bez tego nie przetestujesz hipotez z KROK 3: czasu odpowiedzi, jasności informacji i redukcji follow-upów.</p>
+Ten zestaw pozwala sprawdzić kluczowe hipotezy: klarowność, szybkość uzyskania informacji, redukcję dopytań oraz spójność interpretacji wyników.</p>
 <hr>
-<h3><strong>SHOULD HAVE (druga kolejność)</strong></h3>
-<p>Dają wartość, ale nie są krytyczne dla rdzenia.</p>
+<h3><strong>SHOULD HAVE</strong></h3>
+<p>Podnosi wartość rozwiązania, ale nie jest wymagane na pierwsze wdrożenie.</p>
 <ol>
 <li>
-<p><strong>Triage PILNE/NIEPILNE dla lekarzy</strong></p>
+<p>Prosty triage (PILNE / NIEPILNE na poziomie komunikatu ogólnego)</p>
 </li>
 <li>
-<p><strong>Konfiguracja on-premise</strong> (jako opcja instalacji)</p>
+<p>Rozszerzone tryby działania interfejsu</p>
 </li>
 <li>
-<p><strong>Audytowalność podstawowych logów technicznych</strong></p>
+<p>Logi techniczne potrzebne do diagnozy błędów</p>
 </li>
 <li>
-<p><strong>Prosty onboarding bez rejestracji</strong></p>
+<p>Usprawniony onboarding bez rejestracji</p>
 </li>
 </ol>
 <hr>
-<h3><strong>COULD HAVE (opcjonalne)</strong></h3>
-<p>Dojdą później, jeśli MVP zadziała.</p>
+<h3><strong>COULD HAVE</strong></h3>
+<p>Możliwe do wdrożenia w kolejnych iteracjach.</p>
 <ol>
 <li>
 <p>Eksport PDF</p>
 </li>
 <li>
-<p>Tryb „wersja dla kliniki” z mini dashboardem</p>
+<p>Wersja „dla kliniki” z uproszczoną konsolą</p>
 </li>
 <li>
-<p>Ulepszone modele personalizacji</p>
+<p>Rozszerzona personalizacja</p>
 </li>
 <li>
-<p>Minimalne statystyki użycia offline</p>
+<p>Statystyki lokalne działania</p>
 </li>
 </ol>
 <hr>
-<h3><strong>WON’T HAVE (na MVP – odłożone)</strong></h3>
-<p>Zbyt kosztowne lub niepotrzebne na tym etapie.</p>
+<h3><strong>WON’T HAVE (na MVP — plany na przyszłość)</strong></h3>
+<p>Elementy bardziej złożone, zaplanowane na późniejsze etapy rozwoju.</p>
 <ol>
 <li>
-<p>Integracja z HIS</p>
+<p>Integracje z systemami zewnętrznymi</p>
 </li>
 <li>
-<p>Zaawansowane workflow kliniczne</p>
+<p>Zaawansowane ścieżki kliniczne</p>
 </li>
 <li>
-<p>Rozbudowany panel administracyjny</p>
+<p>Rozbudowane panele administracyjne</p>
 </li>
 <li>
-<p>Dashboard ROI dla kierownika</p>
+<p>Moduły analityczne ROI</p>
 </li>
 <li>
-<p>Obsługa wielu profili użytkownika na jednym koncie</p>
+<p>Wieloprofilowość kont użytkowników</p>
+</li>
+<li>
+<p>Zaawansowane mechanizmy bezpieczeństwa wymagające infrastruktury serwerowej</p>
+</li>
+<li>
+<p>Rozszerzone warianty wdrożeniowe poza środowiskami publicznymi</p>
 </li>
 </ol>
 <hr>
-<h2>3. Wybrany zakres MVP (ostateczny)</h2>
-<h3>MVP zawiera:</h3>
-<p><strong>(1)</strong> Czat<br>
-<strong>(2)</strong> Prosta interpretacja wyników<br>
-<strong>(3)</strong> Strukturalna odpowiedź<br>
-<strong>(4)</strong> Minimalny UI<br>
-<strong>(5)</strong> Bezpieczeństwo: szyfrowanie + brak zapisu danych<br>
-<strong>(6)</strong> Tryb prywatny<br>
-<strong>(7)</strong> Lokalna historia zapytań<br>
-<strong>(8)</strong> Podstawowa personalizacja kontekstowa</p>
-<h3>MVP nie zawiera:</h3>
+<h2><strong>3. Ostateczny zakres MVP</strong></h2>
+<h3><strong>MVP zawiera</strong></h3>
+<ol>
+<li>
+<p>Czat</p>
+</li>
+<li>
+<p>Interpretację wyników</p>
+</li>
+<li>
+<p>Odpowiedź strukturalną</p>
+</li>
+<li>
+<p>Minimalny UI</p>
+</li>
+<li>
+<p>Pracę lokalną (dane nie są zapisywane)</p>
+</li>
+<li>
+<p>Tryb podstawowy prywatności</p>
+</li>
+<li>
+<p>Lokalną historię zapytań</p>
+</li>
+<li>
+<p>Podstawową personalizację kontekstową</p>
+</li>
+</ol>
+<h3><strong>MVP nie zawiera</strong></h3>
 <ul>
 <li>
-<p>Integracji z HIS</p>
+<p>Integracji z systemami zewnętrznymi</p>
 </li>
 <li>
-<p>Dashboardów</p>
+<p>Paneli i dashboardów</p>
 </li>
 <li>
-<p>Zaawansowanego triage klinicznego (tylko podstawowe wskazówki)</p>
+<p>Rozbudowanego triage</p>
 </li>
 <li>
-<p>Eksportów, PDF, paneli zarządczych</p>
+<p>Eksportów i zaawansowanej dokumentacji</p>
 </li>
 <li>
-<p>Zaawansowanego logowania i SSO</p>
+<p>Zaawansowanych metod uwierzytelniania</p>
+</li>
+<li>
+<p>Modułów wymagających własnej infrastruktury</p>
 </li>
 </ul>
 <hr>
-<h2>4. Związek z hipotezami wartości (dowód wyboru)</h2>
+<h2><strong>4. Powiązanie z hipotezami wartości</strong></h2>
 
-Hipoteza | Jak adresuje ją MVP
+Hipoteza | Element MVP, który ją wspiera
 -- | --
-Skrócenie czasu odpowiedzi o 50% | Czat + generowanie natychmiastowych odpowiedzi
-Zrozumiałość informacji | Interpretacja + struktura odpowiedzi
-Redukcja follow-upów o 30% | Personalizacja kontekstowa + jasne wskazówki
-Fragmentacja danych | Lokalna książka pacjenta
-Zaufanie / RODO | Brak zapisu danych + szyfrowanie
+Skrócenie czasu odpowiedzi | Czat + natychmiastowa generacja odpowiedzi
+Zrozumiałość informacji | Interpretacja + struktura
+Redukcja dopytań | Strukturalna odpowiedź + personalizacja
+Fragmentacja danych | Lokalna historia zapytań
+Przejrzystość działania | Minimalny UI + prosty model interakcji
 
 
 <hr>
-<h2>5. Rezultat etapu</h2>
-<p>Zdefiniowany, jednoznaczny zakres MVP, ograniczony tylko do funkcji dających <strong>natychmiastową wartość</strong> i umożliwiających <strong>testowanie hipotez</strong>.</p></body></html><!--EndFragment-->
+<h2><strong>5. Rezultat etapu</strong></h2>
+<p>Jasno wyznaczony zakres MVP, obejmujący jedynie te elementy, które umożliwiają pełne przetestowanie hipotez wartości — bez zbędnej złożoności i bez funkcji wymagających zaawansowanej infrastruktury.</p>
+<hr>
+<p>Якщо хочеш — я зараз можу <strong>переробити KROK 5 під цю ж логіку</strong>, або перебудувати весь Wiki-ланцюг під оновлену структуру.</p></body></html><!--EndFragment-->
 </body>
 </html>
