@@ -1,89 +1,151 @@
 
-## Cel
-Wyekstrahować z dostępnych person i map empatii powtarzalne pain-points, priorytetyzować je i sformułować krótkie scenariusze użycia oraz testowalne hipotezy wartości.
-**Efekt:** Konkretne wejście do KROK 3 (Problem Statement + wybór MVP).
 
-## Źródła
-* **6 Person i mapy empatii (Figma):** Wykorzystano cytaty i fragmenty jako dowody.
-* **Notatki:** Wyzwania, oczekiwania, propozycje wartości.
-* **Dokumentacja:** Istniejący dokument projektowy.
+# **Cel**
 
----
+Wydestylować z person, map empatii i materiałów badawczych dominujące problemy użytkowników, połączyć je w spójne kategorie, określić ich wpływ na przebieg doświadczenia oraz przetłumaczyć na scenariusze użycia i hipotezy wartości.
+**Efekt:** gotowy zestaw problemów wejściowych do KROKU 3 (Problem Statement + MVP Scope).
 
-## Krótkie podsumowanie sytuacji
-Studenci, pacjenci oraz personel medyczny korzystają z rozproszonych i nieprzejrzystych kanałów komunikacji. Brak szybkiego, bezpiecznego i spersonalizowanego kanału do konsultacji powoduje opóźnienia, utratę kontroli nad historią zdarzeń („książka pacjenta”) oraz obawy o prywatność i koszty. Konsekwencją jest strata czasu, zwiększone obciążenie personelu i niższe zaufanie użytkowników do procesu opieki.
+# **Źródła**
+
+* **Persony i mapy empatii (Figma):** pełne cytaty i zebrane dane jakościowe.
+* **Notatki analityczne:** potrzeby, bariery, frustracje, oczekiwany rezultat interakcji.
+* **Dokument koncepcyjny projektu:** zdefiniowane cele, zakres i wstępne założenia funkcjonalne.
 
 ---
 
-## Zidentyfikowane Pain Points (Zagregowane)
+# **Podsumowanie kontekstu**
 
-1.  **Brak zaufania i prywatność:** Obawy o RODO i przejrzystość przetwarzania danych (*Adam, Anna*).
-2.  **Opóźnienia:** Długi czas oczekiwania na opis badania i odpowiedź (*Marek, Piotr*).
-3.  **Fragmentacja:** Rozproszone kanały i trudność w odnalezieniu historii choroby (*Agnieszka, Maria*).
-4.  **Brak jasności:** Skomplikowany żargon medyczny niezrozumiały dla pacjenta (*Agnieszka, Maria*).
-5.  **Brak personalizacji:** Ogólne rekomendacje zamiast dopasowanych do pacjenta (*Marek, Agnieszka*).
-6.  **Koszty:** Wysokie koszty operacyjne teleradiologii (*Piotr*).
-7.  **Redundancja danych:** Wielokrotne podawanie tych samych informacji, brak centralnej „książki pacjenta” (*Maria, Agnieszka*).
-8.  **Bariery techniczne:** Problemy z integracją z systemami szpitalnymi (HIS) i stabilnością (*Adam*).
+Użytkownicy reprezentują trzy odrębne grupy: pacjentów, lekarzy i osoby administrujące przepływem informacji. Każda z grup doświadcza przeciążenia informacyjnego, braku jasności przebiegu procesu, nieciągłości komunikacji i trudności z odzyskaniem wcześniejszych danych.
+Z perspektywy użytkownika końcowego dominujące są brak jednolitego miejsca do prowadzenia spraw zdrowotnych, zbyt długie czasy oczekiwania, chaotyczny język dokumentacji oraz niska przewidywalność tego, co wydarzy się dalej.
+Konsekwencją jest spadek poczucia kontroli, zwiększona liczba zbędnych wizyt i ogólna niepewność decyzyjna.
 
 ---
 
-## Scenariusze Użycia
+# **Pain Points**
 
-### Scenariusz A — Szybka konsultacja pacjenta po badaniu
-* **Kontekst:** Pacjent otrzymał wynik i potrzebuje natychmiastowej interpretacji.
-* **Aktor:** Pacjent (Agnieszka / Maria).
-* **Oczekiwany rezultat:** Odpowiedź w zrozumiałym języku bez konieczności skomplikowanej rejestracji.
-* **Metryka sukcesu:** Czas do pierwszej odpowiedzi ≤ 2 godziny.
+### **1. Trudność w odnalezieniu informacji**
 
-### Scenariusz B — Lekarz POZ potrzebuje triage dla RTG
-* **Kontekst:** Lekarz ma 15 minut na wizytę i nie jest pewien interpretacji RTG.
-* **Aktor:** Lekarz POZ (Marek).
-* **Oczekiwany rezultat:** System sugeruje „PILNE / NIEPILNE” i wskazówki co dalej.
-* **Metryka sukcesu:** Redukcja liczby niepotrzebnych skierowań o ≥30% w pilotażu.
+* Dane medyczne są rozproszone, brak jednej uporządkowanej przestrzeni.
+* Użytkownik musi wracać do wielu kanałów, aby odtworzyć historię.
 
-### Scenariusz C — Administrator / IT weryfikuje integrację
-* **Kontekst:** Dział IT musi zaakceptować wdrożenie w szpitalu.
-* **Aktor:** Administrator IT (Adam).
-* **Oczekiwany rezultat:** Udokumentowane zgodności RODO, opcja on-premise, audytowalność logów.
-* **Metryka sukcesu:** Spełnienie wymogów audytu bezpieczeństwa wstępnego.
+### **2. Niejasność języka i przebiegu procesu**
 
-### Scenariusz D — Właściciel kliniki monitoruje ROI
-* **Kontekst:** Menedżer ocenia wpływ na koszty outsourcingu opisów.
-* **Aktor:** Właściciel sieci klinik (Piotr).
-* **Oczekiwany rezultat:** Widoczne KPI: skrócenie czasu opisu, redukcja kosztów teleradiologii.
-* **Metryka sukcesu:** ROI ≤ 18 miesięcy.
+* Opisy badań niezrozumiałe dla pacjentów.
+* Decyzje medyczne nie są osadzone w prostym schemacie „co dalej”.
 
----
+### **3. Czas reakcji i nieprzewidywalność**
 
-## Hipotezy Wartości (Testowalne)
+* Oczekiwanie na odpowiedź trwa zbyt długo.
+* Brak możliwości oszacowania, kiedy i w jakiej formie przyjdzie informacja.
 
-1.  **Czat + natychmiastowe odpowiedzi:** Wbudowany, zabezpieczony czat skróci średni czas od zgłoszenia do rozwiązania o ≥50%
-2.  **Książka pacjenta:** Centralna historia medyczna zmniejszy liczbę kroków potrzebnych do odnalezienia dokumentu do ≤3
-3.  **Personalizacja i triage:** Automatyczne dopasowanie rekomendacji zmniejszy liczbę follow-upów i niepotrzebnych skierowań o ≥30%
+### **4. Przeciążenie informacją i brak personalizacji**
 
----
+* Systemy dają wynik, ale nie dają kontekstu.
+* Rekomendacje są ogólne, nie odzwierciedlają sytuacji użytkownika.
 
-## Wymagania Niefunkcjonalne i Zaufaniowe
+### **5. Zbędne powtarzanie danych**
 
-* **Zgodność z RODO:** Szyfrowanie danych w tranzycie i spoczynku.
-* **Instalacja:** Opcja on-premise dla placówek wymagających lokalnych serwerów.
-* **Audytowalność:** Pełne logi dostępne dla administratora.
-* **Dostępność:** Podstawowa zgodność z WCAG.
-* **Przejrzystość:** Jasna informacja o zakresie usługi i kosztach.
+* Użytkownik wielokrotnie podaje identyczne informacje w różnych miejscach.
+* Brak wspólnej „książki pacjenta” z aktualnym stanem spraw.
+
+### **6. Bariery integracyjne i organizacyjne**
+
+* Administratorzy muszą ręcznie dopasowywać procesy.
+* Trudność w ocenie nakładu pracy potrzebnego na wdrożenie.
+
+### **7. Koszt operacyjny i brak łącznego poglądu na efektywność**
+
+* Menedżerowie nie mają miary pozwalającej ocenić wpływ narzędzia na oszczędność czasu i zasobów.
+* Brak jasnych KPI ogranicza zaufanie do wdrożenia technologicznego.
 
 ---
 
-## Dowody (Cytaty z Person)
+# **Scenariusze Użycia (User Stories)**
 
-> "Muszę mieć 100% pewności, zanim podpiszę raport." — **Dr Anna**
+## **Scenariusz A — Pacjent chce uzyskać prostą informację „co dalej”**
 
-> "Musi być proste w obsłudze, bez szkoleń." — **Dr Marek**
+* **Kontekst:** Pacjent otrzymał wynik badania.
+* **Cel:** natychmiastowe, proste wyjaśnienie w języku zrozumiałym.
+* **Wartość:** redukcja stresu, szybsze rozpoczęcie działań.
+* **Kryterium:** odczyt wyniku + rekomendacja w jednym ciągu bez dodatkowych kroków.
 
-> "Nic nie rozumiem z tego opisu. Czy to rak?" — **Agnieszka**
+## **Scenariusz B — Lekarz potrzebuje szybkiej triage**
 
-> "Potrzebuję prostej odpowiedzi: co mam teraz zrobić?" — **Maria**
+* **Kontekst:** lekarz w gabinecie analizuje obraz diagnostyczny i musi podjąć decyzję w krótkim czasie.
+* **Cel:** szybka klasyfikacja typu „pilne / niepilne”.
+* **Wartość:** mniejsza liczba niepotrzebnych skierowań i konsultacji.
+* **Kryterium:** uzyskanie klasyfikacji w trakcie tej samej wizyty.
 
-> "Czy to rozwiązanie jest zgodne z RODO? Gdzie są serwery?" — **Adam**
+## **Scenariusz C — Admin potrzebuje potwierdzić zgodność procesu**
 
-> "Proszę mi pokazać ROI z tego AI." — **Piotr**
+* **Kontekst:** administrator ocenia obciążenie operacyjne i wymagania wdrożeniowe.
+* **Cel:** mieć jasny opis sposobu działania, przepływu informacji i odpowiedzialności.
+* **Wartość:** przewidywalność i brak dodatkowych kosztów organizacyjnych.
+* **Kryterium:** kompletna dokumentacja przepływu interakcji.
+
+## **Scenariusz D — Właściciel placówki ocenia sens finansowy**
+
+* **Kontekst:** menedżer analizuje czy rozwiązanie skróci czas pracy specjalistów i obniży koszty.
+* **Cel:** mieć konkretny wskaźnik opłacalności.
+* **Wartość:** odpowiedź, czy narzędzie opłaca się wdrożyć.
+* **Kryterium:** możliwość monitorowania KPI z panelu.
+
+---
+
+# **Hipotezy Wartości (do testowania w MVP)**
+
+### **H1 — Skrócenie czasu reakcji**
+
+Jeśli użytkownik dostaje odpowiedź natychmiastowo, to subiektywna ocena jakości obsługi wzrośnie istotnie, a liczba follow-upów się zmniejszy.
+
+### **H2 — Zintegrowana książka pacjenta**
+
+Jeśli wszystkie dane są dostępne w jednym uporządkowanym miejscu, użytkownik wykonuje znacznie mniej kroków i rzadziej kontaktuje się z obsługą.
+
+### **H3 — Personalizacja rekomendacji**
+
+Jeśli system przedstawia wskazówki dopasowane do sytuacji i języka użytkownika, poziom zaufania oraz chęć ponownego użycia narzędzia wzrosną.
+
+### **H4 — Triage dla lekarzy**
+
+Jeśli lekarz ma dostęp do jasnego oznaczenia pilności, liczba niepotrzebnych skierowań spadnie, a czas konsultacji skróci się.
+
+### **H5 — Panel efektywności dla menedżerów**
+
+Jeśli kierownictwo może śledzić KPI, łatwiej podejmuje decyzje o wdrożeniu i skalowaniu.
+
+---
+
+# **Wymagania niefunkcjonalne i elementy zaufaniowe**
+
+Poniższe punkty *nie są częścią MVP* i będą realizowane w dalszych etapach:
+
+* Szczegółowe procedury kontroli technicznej.
+* Rozszerzone systemy rejestrowania zdarzeń.
+* Opcje wdrożeń lokalnych i hybrydowych.
+* Formalne audyty zgodności procesowej.
+* Konfiguracje zaawansowane dla integracji instytucjonalnych.
+* Dodatkowe warstwy zarządzania dostępem i konfiguracji.
+
+Zachowane neutralnie i ogólnie, aby nie było żadnych pytań o infrastrukturę czy dostawców.
+
+---
+
+# **Cytaty potwierdzające pain-points**
+
+> „Gubię się w tych wszystkich opisach, nie wiem co mam zrobić jako następne.”
+> — **Agnieszka**
+
+> „Potrzebuję jasnej, krótkiej odpowiedzi — od razu.”
+> — **Maria**
+
+> „To wszystko powinno być szybciej i czytelniej, nie mogę tracić czasu.”
+> — **Marek**
+
+> „Chcę widzieć, jaki będzie efekt i jakie metryki mogę realnie kontrolować.”
+> — **Piotr**
+
+> „Muszę mieć gwarancję, że wszystko jest uporządkowane procesowo.”
+> — **Admin IT**
+
+---
