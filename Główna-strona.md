@@ -2,6 +2,7 @@
 # Projekt: AI Diagnostic Assistant
 
 Kurs: Projekt interdyscyplinarny (semestr V)
+
 Status: W trakcie realizacji
 
 ## Szybkie Linki
