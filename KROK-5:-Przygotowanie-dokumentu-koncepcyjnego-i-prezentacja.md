@@ -1,135 +1,93 @@
+## Cel
+Zbudować backlog w zgodzie z realnym zakresem MVP 
 
+---
 
 ## 1. Struktura backlogu
-
 Backlog podzielony na cztery kategorie:
 
-**A. Core AI** — funkcje kluczowe dla przepływu diagnostycznego.
-**B. Aplikacja kliencka (UI/UX)** — to, co użytkownik faktycznie widzi.
-**C. Bezpieczeństwo i lokalność** — zgodność z założeniami: brak chmury, prywatność, szyfrowanie.
-**D. Techniczne fundamenty** — stabilność, testy, konfiguracja.
+A. **Core AI** — funkcje niezbędne do interpretacji badań i generowania treści
+B. **Aplikacja kliencka (UI/UX)**
+C. **Elementy niskiego ryzyka** — to, co da się zrobić bez pełnej infrastruktury backendowej
+D. **Plany na przyszłość** — wszystko, co wymaga prywatności, szyfrowania, lokalnego modelu, braku chmury
 
 ---
 
-## 2. Backlog główny
+## 2. Backlog główny (MVP)
 
-### A. Core AI (MVP)
+### A. MVP
+1. **Moduł interpretacji badań**  
+Opis: model przetwarza tekst opisu badania i zwraca uproszczoną interpretację.  
+– wejście: tekst opisu badania  
+– wyjście: interpretacja + klarowne wyjaśnienie  
+– spójny format odpowiedzi  
+– test działania w UI  
 
-#### 1. Moduł interpretacji badań
+2. **Strukturalna odpowiedź**  
+Sekcje wyjściowe:  
+– „Co to znaczy”  
+– „Co zrobić dalej”  
+– „Czy jest to pilne”  
 
-**Opis:** Model przyjmuje treść opisu badania, generuje klarowną interpretację.
-**Definition of Done:**
-– wejście: tekst opisu badania
-– wyjście: interpretacja + uproszczone wyjaśnienie
-– brak zapisu danych
-– test lokalny
 
-#### 2. Strukturalna odpowiedź (3 sekcje)
-
-**Sekcje:**
-– „Co to znaczy”
-– „Co mam zrobić dalej”
-– „Czy jest to pilne”
-**DoD:** format JSON → UI renderuje sekcje zawsze w tej samej kolejności.
-
-#### 3. Podstawowa personalizacja kontekstowa
-
-**Opis:** AI uwzględnia poprzednie zapytanie z lokalnej pamięci (bez danych medycznych użytkownika).
-**DoD:** dostęp do ostatnich 1–3 interakcji zapisanych lokalnie.
+3. **Podstawowa personalizacja kontekstowa**  
+Opis: model uwzględnia ostatnie interakcje zapisane po stronie przeglądarki (bez danych medycznych).  
+DoD: dostęp do 1–3 poprzednich zapytań w localStorage.
 
 ---
 
-### B. Aplikacja kliencka (UI/UX)
+### B. UI/UX
+4.
+Zawartość:  
+– pole do wklejenia/wpisania wyniku  
+– przycisk „Analizuj”  
+– sekcja odpowiedz
 
-#### 4. Minimalny UI (jedna strona)
-
-**Zawartość:**
-– pole wklejenia lub wpisania wyniku
-– przycisk „Analizuj”
-– render sekcji odpowiedzi
-– sekcja „ostatnie interakcje” (lokalnie)
-**DoD:** działa w przeglądarce, bez logowania.
-
-#### 5. Lokalna książka pacjenta
-
-**Opis:** zapis historii zapytań w przeglądarce (localStorage).
-**DoD:**
-– lista ostatnich 5 analiz
-– bez możliwości eksportu
-– zero danych wysyłanych na serwer
+5. **Lokalna książka pacjenta**  
+– lista ostatnich analiz  
+– brak eksportu  
+– zapis na serwerze  
 
 ---
 
-### C. Bezpieczeństwo i lokalność
+### C. Elementy niskiego ryzyka 
+6. **Warstwa UI**  
 
-#### 6. Tryb prywatny (zero backendu)
+7. **Testy jednostkowe dla modułu interpretacji**  
 
-**Opis:** cały runtime po stronie klienta + lokalny LLM lub API lokalne.
-**DoD:**
-– żadna treść nie wychodzi poza urządzenie
-– twardy blok gdy UI próbuje wykonać request do sieci
-
-#### 7. Szyfrowanie lokalnych danych
-
-**Opis:** klucze generowane per sesja, szyfrowanie w localStorage.
-**DoD:** lokalna książka pacjenta zaszyfrowana AES.
+8. **Dokumentacja instalacyjna do pracy lokalnej**  
+Proste instrukcje uruchomienia UI.  
+- README + folder /docs.
 
 ---
 
-### D. Techniczne fundamenty
+## 3. Backlog „SHOULD HAVE”
+9. **Podstawowy triage PILNE / NIEPILNE**  
+Reguły deterministyczne + potwierdzenie przez model.
 
-#### 8. Integracja z lokalnym modelem
+10. **Onboarding bez rejestracji**  
+Krótka sekcja „Jak korzystać”
 
-**Opis:** obsługa lokalnego LLM
-**DoD:**
-– komenda `run ...`
-– UI wykrywa, czy model działa lokalnie
-– fallback komunikat „uruchom model”
-
-#### 9. Testy jednostkowe dla modułu interpretacji
-
-**DoD:** 10 minimalnych testów przykładowych przypadków.
-
-#### 10. Dokumentacja instalacji lokalnej
-
-**Opis:**
-– jak uruchomić UI
-– jak uruchomić lokalny model
-– jak wyłączyć jakiekolwiek logowanie
-**DoD:** README + folder `/docs`.
-
----
-
-## 3. Backlog „SHOULD HAVE” (druga kolejność)
-
-#### 11. Triage PILNE / NIEPILNE (dla lekarza POZ)
-
-– prosta reguła na podstawie słów kluczowych
-– nie AI, tylko deterministyczny filtr + potwierdzenie przez model
-
-#### 12. Onboarding bez rejestracji
-
-– krótka sekcja „Jak korzystać”
-– instrukcja o prywatności
-
-#### 13. Proste logi techniczne lokalne
-
-– ograniczone do błędów UI
-– brak treści medycznych
+11. **Lokalne logi techniczne**  
+Wyłącznie błędy UI, bez treści medycznych.
 
 ---
 
 ## 4. Backlog „COULD HAVE”
-
-#### 14. Eksport PDF (lokalny, bez serwera)
-
-#### 15. Prosty dashboard offline (statystyki lokalne)
+12. Eksport PDF generowany po stronie użytkownika  
+13. Prosty panel statystyk działania UI (offline)
 
 ---
 
-## 5. Backlog „WON’T HAVE w MVP yet”
+## 5. Backlog „PLANY NA PRZYSZŁOŚĆ”  
 
-– integracje HIS
-– dashboard ROI
-– panel zarządcy
-– archiwizacja danych na backendzie
+– tryb pełnej prywatności (zero połączeń sieciowych)  
+– rozszerzone szyfrowanie lokalnych danych  
+– integracja z modelem działającym lokalnie  
+– logowanie i SSO  
+– dashboard ROI  
+– panel administratora  
+– integracje z HIS  
+– archiwizacja danych na backendzie  
+– pełna architektura on-premise  
+
