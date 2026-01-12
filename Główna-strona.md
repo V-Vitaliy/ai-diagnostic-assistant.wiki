@@ -1,27 +1,27 @@
+---
 
 # Projekt: AI Diagnostic Assistant
 
-Kurs: Projekt interdyscyplinarny (semestr V)
-
-Status: W trakcie realizacji
+**Kurs:** Projekt interdyscyplinarny (semestr V)
+**Status:** W trakcie realizacji (Etap Wdrożenia i Dokumentacji)
 
 ## Szybkie Linki
 
-| Zasób               | Link                                                                                                                                                                               |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Repozytorium GitHub | [https://github.com/V-Vitaliy/ai-diagnostic-assistant](https://github.com/V-Vitaliy/ai-diagnostic-assistant)                                                                       |
-| Persony (Figma)     | [https://www.figma.com/design/4nh6Xon7uW1uDnPGoE43uG/Persons?node-id=1-4645](https://www.figma.com/design/4nh6Xon7uW1uDnPGoE43uG/Persons?node-id=1-4645)                           |
-| Backlog Produktu    | [https://github.com/users/V-Vitaliy/projects/4](https://github.com/users/V-Vitaliy/projects/4)                                                                                     |
-| Mockup interfejsu   | [https://www.figma.com/design/KSyA3eRr87HLkSUxQtqesK/AI-diagnostic-assistant?node-id=0-1](https://www.figma.com/design/KSyA3eRr87HLkSUxQtqesK/AI-diagnostic-assistant?node-id=0-1) |
+| Zasób | Link |
+| --- | --- |
+| **Repozytorium GitHub** | [https://github.com/V-Vitaliy/ai-diagnostic-assistant](https://github.com/V-Vitaliy/ai-diagnostic-assistant) |
+| **Persony (Figma)** | [https://www.figma.com/design/4nh6Xon7uW1uDnPGoE43uG/Persons?node-id=1-4645](https://www.figma.com/design/4nh6Xon7uW1uDnPGoE43uG/Persons?node-id=1-4645) |
+| **Backlog Produktu** | [https://github.com/users/V-Vitaliy/projects/4](https://github.com/users/V-Vitaliy/projects/4) |
+| **Mockup interfejsu** | [https://www.figma.com/design/KSyA3eRr87HLkSUxQtqesK/AI-diagnostic-assistant?node-id=0-1](https://www.figma.com/design/KSyA3eRr87HLkSUxQtqesK/AI-diagnostic-assistant?node-id=0-1) |
 
 ## Skład Zespołu
 
-| Rola                                      | Osoba     |
-| ----------------------------------------- | --------- |
-| Product Owner, Team Lead, AI/Backend Lead | Vitaliy   |
-| Backend Developer                         | Vladyslav |
-| QA & Documentation Specialist / PM        | Dzhastin  |
-| Frontend Developer (Lead)                 | Matsvei   |
+| Rola | Osoba |
+| --- | --- |
+| **Team Lead, AI/Backend Lead** | Vitaliy |
+| **Backend Developer** | Vladyslav |
+| **Frontend Developer (Lead)** | Matsvei |
+| **QA & Documentation Specialist / PM** | Dzhastin |
 
 ---
 
@@ -29,180 +29,206 @@ Status: W trakcie realizacji
 
 ## 1. Product Owner, Team Lead & AI/Backend Lead (Vitaliy)
 
-**Rola:** architekt, wizjoner, główny specjalista techniczny.
-**Zakres:** strategia produktu, struktura techniczna, kluczowe moduły AI.
+**Rola:** Architekt systemu, wizjoner produktu i główny specjalista techniczny.
+**Zakres:** Strategia rozwoju, architektura mikroserwisów, implementacja rdzenia AI.
 
 ### Obowiązki
 
-* Zarządzanie backlogiem produktu i pisanie user stories.
-* Organizacja pracy zespołu, zarządzanie repozytorium, kontrola terminów.
-* Projektowanie architektury backendu.
-* Integracja modeli AI i kontrola jakości kodu.
+* Definiowanie wizji produktu, zarządzanie backlogiem i priorytetyzacja zadań.
+* Nadzór nad jakością kodu (Code Review) oraz zarządzanie repozytorium GitHub.
+* Projektowanie i implementacja architektury backendowej.
+* Integracja modeli uczenia maszynowego (TorchXRayVision) i algorytmów generatywnych.
 
 ## 2. Backend Developer (Vladyslav)
 
-**Rola:** główny wykonawca backendu.
+**Rola:** Główny programista warstwy serwerowej.
 
 ### Obowiązki
 
-* Tworzenie endpointów API w FastAPI.
-* Obsługa przetwarzania danych wejściowych.
-* Integracja z bazą danych PostgreSQL.
-* Wsparcie przy zadaniach backendowych.
+* Implementacja REST API przy użyciu frameworka FastAPI.
+* Opracowanie logiki przetwarzania danych wejściowych i walidacji schematów (Pydantic).
+* Konfiguracja i optymalizacja zapytań do asynchronicznej bazy danych PostgreSQL.
+* Implementacja mechanizmów autoryzacji (JSON Web Token).
 
 ## 3. Frontend Developer (Matsvei)
 
-**Rola:** projektant i twórca interfejsu użytkownika.
+**Rola:** Projektant i programista interfejsu użytkownika.
 
 ### Obowiązki
 
-* Budowa UI w Streamlit.
-* Implementacja logiki stron i komponentów.
-* Kontrola jakości kodu frontendowego.
+* Tworzenie interaktywnego interfejsu w technologii Streamlit.
+* Implementacja logiki klienta: zarządzanie stanem sesji, routing, obsługa formularzy.
+* Integracja interfejsu z endpointami REST API backendu.
+* Stylizacja aplikacji (CSS) i dbałość o User Experience (UX).
 
 ## 4. QA & Documentation Specialist / PM (Dzhastin)
 
-**Rola:** jakość, dokumentacja, zgodność z wymaganiami.
+**Rola:** Specjalista ds. jakości i dokumentacji, wsparcie w zarządzaniu projektem.
 
 ### Obowiązki
 
-* Tworzenie dokumentacji projektowej.
-* Testy manualne i raportowanie błędów.
-* Opracowanie materiałów do prezentacji końcowej.
+* Tworzenie i utrzymanie kompleksowej dokumentacji technicznej i projektowej.
+* Przeprowadzanie testów manualnych i weryfikacja zgodności ze specyfikacją.
+* Raportowanie błędów i nadzór nad ich poprawą.
+* Przygotowanie materiałów prezentacyjnych na zakończenie projektu.
 
 ---
 
-# Architektura
+# Architektura Systemu
 
-## 1. Architektura ogólna
+## 1. Architektura Ogólna
 
-System działa w trzech kontenerach Docker:
+System został zaprojektowany w architekturze klient-serwer z wykorzystaniem konteneryzacji Docker, co zapewnia skalowalność i łatwość wdrożenia.
 
-* **Frontend (Streamlit)** – UI
-* **Backend (FastAPI)** – logika serwerowa i moduły AI
-* **Database (PostgreSQL)** – dane pacjentów i analiz
+* **Frontend (Streamlit):** Warstwa prezentacji danych i interakcji z użytkownikiem.
+* **Backend (FastAPI):** Warstwa logiki biznesowej, obsługi API i przetwarzania AI.
+* **Database (PostgreSQL):** Warstwa trwałego przechowywania danych relacyjnych i dokumentowych (JSONB).
 
 ## 2. Frontend (Streamlit)
 
-**Plik główny:** `frontend/app.py`
+**Główny plik wejściowy:** `Frontend/app.py`
 
-### Moduły UI
+Aplikacja kliencka implementuje architekturę Single Page Application (SPA) z zarządzaniem stanem sesji użytkownika.
 
-* Boczny panel nawigacji
-* Profil pacjenta
-* Analiza danych
-* Historia analiz
-* Strony logowania i rejestracji
+### Główne Moduły i Funkcjonalności
+
+* **Authentication Module (`login_page`):** Obsługa logowania i zarządzania tokenami sesji (JWT). Dostęp do głównych funkcji aplikacji jest zablokowany dla niezalogowanych użytkowników.
+* **Dashboard (`dashboard`):** Panel główny lekarza, zawierający listę pacjentów i skróty do kluczowych akcji.
+* **Analysis Workspace:** Interfejs do przesyłania obrazów medycznych (RTG), wprowadzania objawów i wyświetlania wyników analizy AI.
+* **Chat Workspace (`chat_workspace`):** Interfejs konwersacyjny (chatbot) pozwalający na zadawanie pytań dotyczących diagnozy i historii pacjenta.
+* **Session State Management:** Globalne zarządzanie stanem aplikacji (dane pacjenta, historia czatu, tokeny autoryzacyjne) w obiekcie `st.session_state`.
+* **Routing System:** Dynamiczne przełączanie widoków w oparciu o stan sesji (`page` variable).
 
 ## 3. Backend (FastAPI)
 
-### Struktura katalogów
+**Główny plik wejściowy:** `Backend/app/main.py`
+
+Backend udostępnia asynchroniczne REST API.
+
+### Struktura Katalogów
+
+```text
+backend/app/
+├── main.py                 # Punkt wejścia aplikacji, konfiguracja CORS i Middleware
+├── api/
+│   ├── deps.py             # Zależności (weryfikacja tokenu, sesja DB)
+│   └── endpoints/
+│       ├── auth.py         # Logowanie i rejestracja
+│       ├── patients.py     # Zarządzanie pacjentami (CRUD)
+│       ├── analysis.py     # Logika analizy AI
+│       └── chat.py         # Obsługa czatu z asystentem
+├── core/
+│   └── config.py           # Konfiguracja środowiska
+├── db/
+│   ├── session.py          # Konfiguracja połączenia z bazą danych
+│   └── models/             # Modele ORM (SQLAlchemy)
+│       ├── user.py         # Model użytkownika
+│       ├── patient.py      # Model pacjenta
+│       └── analysis.py     # Model wyniku analizy
+└── services/
+    ├── image_analysis.py   # Integracja z modelami wizyjnymi
+    └── report_generation.py # Generowanie raportów tekstowych
 
 ```
-backend/
-└── app/
-    ├── main.py
-    ├── api/
-    │   ├── endpoints/
-    │   │   ├── patients.py
-    │   │   └── analysis.py
-    │   └── deps.py
-    ├── core/
-    │   ├── config.py
-    │   └── security.py
-    ├── db/
-    │   ├── base.py
-    │   ├── session.py
-    │   └── models/
-    │       ├── patient.py
-    │       └── analysis_result.py
-    ├── schemas/
-    │   ├── patient.py
-    │   └── analysis_result.py
-    └── services/
-        ├── image_analysis.py
-        ├── report_generation.py
-        └── patient_service.py
-```
 
-### Główne endpointy
+### Kluczowe Endpointy API
 
-#### patients.py
+#### Moduł Auth (`auth.py`)
 
-* `POST /patients/` – tworzenie pacjenta
-* `GET /patients/` – lista pacjentów
-* `GET /patients/{id}/` – dane pacjenta
-* `PUT /patients/{id}/` – aktualizacja
-* `GET /patients/{id}/analyses/` – historia analiz
+* `POST /auth/login` – Uwierzytelnienie użytkownika i wydanie tokenu dostępu.
 
-#### analysis.py
+#### Moduł Patients (`patients.py`)
 
-* `POST /analyze/` – analiza obrazu i objawów:
+* `POST /patients/` – Utworzenie nowej karty pacjenta.
+* `GET /patients/` – Pobranie listy pacjentów przypisanych do zalogowanego lekarza.
+* `GET /patients/{id}` – Szczegółowe dane pacjenta.
 
-  * pobranie pacjenta
-  * analiza obrazu
-  * integracja historii medycznej
-  * wygenerowanie raportu LLM
-  * zapis wyników
+#### Moduł Analysis (`analysis.py`)
 
-## 4. Przepływ danych
+* `POST /analyze/` – Uruchomienie procesu diagnostycznego:
+1. Przetworzenie obrazu przez modele wizyjne.
+2. Analiza objawów tekstowych.
+3. Generacja raportu końcowego przez LLM.
+4. Zapis wyniku w bazie danych.
 
-1. Frontend wysyła żądanie do backendu.
-2. Backend pobiera dane pacjenta.
-3. Backend wywołuje moduły AI.
-4. LLM tworzy raport.
-5. Wynik trafia do bazy danych.
-6. Backend zwraca wynik.
-7. Frontend prezentuje wynik.
+
+
+#### Moduł Chat (`chat.py`)
+
+* `POST /chat/` – Interakcja z asystentem AI w kontekście konkretnego pacjenta lub analizy.
+
+## 4. Przepływ Danych (Data Flow)
+
+1. **Inicjacja:** Użytkownik (Lekarz) loguje się przez Frontend i wybiera pacjenta.
+2. **Żądanie:** Frontend wysyła żądanie HTTP (z tokenem autoryzacyjnym) do Backendu (np. uruchomienie analizy).
+3. **Przetwarzanie:** Backend weryfikuje uprawnienia, pobiera dane pacjenta z Bazy Danych i uruchamia odpowiednie serwisy AI.
+4. **Wnioskowanie AI:** Modele generują wyniki (klasyfikacja obrazu + raport tekstowy).
+5. **Persystencja:** Wyniki są zapisywane w Bazie Danych (PostgreSQL).
+6. **Odpowiedź:** Backend zwraca sformatowany wynik (JSON) do Frontendu.
+7. **Prezentacja:** Frontend wizualizuje dane (wykresy, tekst, mapa cieplna) dla użytkownika.
 
 ---
 
 # Projekt Bazy Danych
 
-**Silnik:** PostgreSQL
-**Założenie:** obrazy przechowywane w systemie plików, w bazie tylko ścieżki.
+**Silnik:** PostgreSQL (z obsługą typów JSONB)
+**Podejście:** Hybrydowe (Relacyjne + Dokumentowe)
 
-## Schemat relacji
+## Schemat Relacji
 
-`patients (1) --- (N) analysis_results`
+`Users (1) --- (N) Patients (1) --- (N) Analysis Results`
+`Patients (1) --- (N) Chat Sessions`
 
-Dodatkowo:
-`sessions_chat` powiązane z analizami lub pacjentem.
+## Szczegółowy Opis Tabel
 
-## Tabela: patients
+### Tabela: users
 
-| Kolumna          | Typ          | Opis                      |
-| ---------------- | ------------ | ------------------------- |
-| id               | INTEGER PK   | identyfikator             |
-| name             | VARCHAR(255) | imię i nazwisko           |
-| birth_date       | DATE         | data urodzenia            |
-| chronic_diseases | JSONB        | lista chorób przewlekłych |
-| allergies        | JSONB        | alergie                   |
-| medications      | JSONB        | lista leków               |
-| created_at       | TIMESTAMPZ   | data utworzenia           |
+Przechowuje dane autoryzacyjne personelu medycznego.
 
-## Tabela: analysis_results
+| Kolumna | Typ | Opis |
+| --- | --- | --- |
+| id | INTEGER PK | Unikalny identyfikator użytkownika |
+| email | VARCHAR | Adres email (login) |
+| hashed_password | VARCHAR | Skrót hasła |
+| role | VARCHAR | Rola w systemie (np. lekarz) |
 
-| Kolumna            | Typ          | Opis                   |
-| ------------------ | ------------ | ---------------------- |
-| id                 | INTEGER PK   | identyfikator analizy  |
-| patient_id         | INTEGER FK   | powiązanie z pacjentem |
-| analysis_type      | VARCHAR(100) | typ analizy            |
-| image_storage_path | TEXT         | ścieżka obrazu         |
-| symptoms_input     | TEXT         | objawy                 |
-| raw_model_outputs  | JSONB        | wynik surowy AI        |
-| llm_report         | TEXT         | raport końcowy         |
-| heatmap_base64     | TEXT         | mapa cieplna base64    |
+### Tabela: patients
 
-## Tabela: chat_sessions
+Przechowuje dane demograficzne i medyczne pacjentów.
 
-| Kolumna      | Typ               | Opis                 |
-| ------------ | ----------------- | -------------------- |
-| session_id   | UUID              | identyfikator sesji  |
-| patient_id   | INTEGER FK        | kontekst zdrowotny   |
-| analysis_id  | INTEGER FK / NULL | kontekst analizy     |
-| history_json | JSONB             | pełna historia czatu |
-| state_json   | JSONB             | pamięć agenta        |
-| updated_at   | TIMESTAMPZ        | ostatnia aktywność   |
+| Kolumna | Typ | Opis |
+| --- | --- | --- |
+| id | INTEGER PK | Unikalny identyfikator pacjenta |
+| user_id | INTEGER FK | Klucz obcy do tabeli users (właściciel rekordu) |
+| name | VARCHAR(255) | Imię i nazwisko |
+| birth_date | DATE | Data urodzenia |
+| chronic_diseases | JSONB | Lista chorób przewlekłych (format JSON) |
+| allergies | JSONB | Lista alergii (format JSON) |
+| medications | JSONB | Lista przyjmowanych leków (format JSON) |
+| created_at | TIMESTAMPZ | Data utworzenia profilu |
 
----
+### Tabela: analysis_results
+
+Przechowuje wyniki diagnozy AI.
+
+| Kolumna | Typ | Opis |
+| --- | --- | --- |
+| id | INTEGER PK | Unikalny identyfikator analizy |
+| patient_id | INTEGER FK | Klucz obcy do tabeli patients |
+| analysis_type | VARCHAR(100) | Typ badania (np. Chest X-Ray) |
+| image_storage_path | TEXT | Ścieżka do pliku obrazu na serwerze |
+| symptoms_input | TEXT | Opis objawów wprowadzony przez lekarza |
+| raw_model_outputs | JSONB | Surowe wyniki prawdopodobieństwa z modelu AI |
+| llm_report | TEXT | Interpretacja opisowa wygenerowana przez LLM |
+
+### Tabela: chat_sessions
+
+Przechowuje historię konwersacji z asystentem.
+
+| Kolumna | Typ | Opis |
+| --- | --- | --- |
+| session_id | UUID PK | Unikalny identyfikator sesji czatu |
+| patient_id | INTEGER FK | Kontekst pacjenta |
+| analysis_id | INTEGER FK | Kontekst konkretnego badania (opcjonalnie) |
+| history_json | JSONB | Pełna historia wiadomości (User/AI) |
+| updated_at | TIMESTAMPZ | Czas ostatniej aktywności |
