@@ -1,9 +1,9 @@
----
-
 # Projekt: AI Diagnostic Assistant
 
 **Kurs:** Projekt interdyscyplinarny (semestr V)
 **Status:** W trakcie realizacji (Etap Wdrożenia i Dokumentacji)
+
+> **[СКРИНШОТ: Логотип проекта или главный баннер]**
 
 ## Szybkie Linki
 
@@ -27,7 +27,7 @@
 
 # Podział Ról i Obowiązków Zespołu
 
-## 1. Product Owner, Team Lead & AI/Backend Lead (Vitaliy)
+## 1. Team Lead & AI/Backend Lead (Vitaliy)
 
 **Rola:** Architekt systemu, wizjoner produktu i główny specjalista techniczny.
 **Zakres:** Strategia rozwoju, architektura mikroserwisów, implementacja rdzenia AI.
@@ -48,7 +48,7 @@
 * Implementacja REST API przy użyciu frameworka FastAPI.
 * Opracowanie logiki przetwarzania danych wejściowych i walidacji schematów (Pydantic).
 * Konfiguracja i optymalizacja zapytań do asynchronicznej bazy danych PostgreSQL.
-* Implementacja mechanizmów autoryzacji (JSON Web Token).
+* Implementacja mechanizmów bezpieczeństwa i autoryzacji (JWT).
 
 ## 3. Frontend Developer (Matsvei)
 
@@ -84,6 +84,8 @@ System został zaprojektowany w architekturze klient-serwer z wykorzystaniem kon
 * **Backend (FastAPI):** Warstwa logiki biznesowej, obsługi API i przetwarzania AI.
 * **Database (PostgreSQL):** Warstwa trwałego przechowywania danych relacyjnych i dokumentowych (JSONB).
 
+> **[СКРИНШОТ: Диаграмма общей архитектуры (Frontend -> Backend -> DB)]**
+
 ## 2. Frontend (Streamlit)
 
 **Główny plik wejściowy:** `Frontend/app.py`
@@ -98,6 +100,8 @@ Aplikacja kliencka implementuje architekturę Single Page Application (SPA) z za
 * **Chat Workspace (`chat_workspace`):** Interfejs konwersacyjny (chatbot) pozwalający na zadawanie pytań dotyczących diagnozy i historii pacjenta.
 * **Session State Management:** Globalne zarządzanie stanem aplikacji (dane pacjenta, historia czatu, tokeny autoryzacyjne) w obiekcie `st.session_state`.
 * **Routing System:** Dynamiczne przełączanie widoków w oparciu o stan sesji (`page` variable).
+
+> **[СКРИНШОТ: Главная страница интерфейса (Dashboard)]**
 
 ## 3. Backend (FastAPI)
 
@@ -157,6 +161,8 @@ backend/app/
 
 * `POST /chat/` – Interakcja z asystentem AI w kontekście konkretnego pacjenta lub analizy.
 
+> **[СКРИНШОТ: Swagger UI (/docs) с открытыми эндпоинтами]**
+
 ## 4. Przepływ Danych (Data Flow)
 
 1. **Inicjacja:** Użytkownik (Lekarz) loguje się przez Frontend i wybiera pacjenta.
@@ -173,6 +179,8 @@ backend/app/
 
 **Silnik:** PostgreSQL (z obsługą typów JSONB)
 **Podejście:** Hybrydowe (Relacyjne + Dokumentowe)
+
+> **[СКРИНШОТ: ER-диаграмма (схема базы данных)]**
 
 ## Schemat Relacji
 
