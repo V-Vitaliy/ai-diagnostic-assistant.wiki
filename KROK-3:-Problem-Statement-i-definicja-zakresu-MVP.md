@@ -1,93 +1,99 @@
+# KROK 3: Definicja Problemu i Zakres MVP
 
-# **Problem Statement (wersja bezpieczna i neutralna)**
+**Faza:** Product Definition
+**Status:** Zakończono (Wdrożono w MVP)
 
-Użytkownicy potrzebują prostego narzędzia, które porządkuje informacje o objawach, eliminuje niejasności i pozwala szybko zorientować się, jakie działania są zasadne. Obecne sposoby szukania informacji — wyszukiwarki, fora, fragmentaryczne notatki — powodują chaos, opóźnienia i sprzyjają błędnym decyzjom.
-Brakuje jednego miejsca, które dostarcza krótką interpretację, podstawowy triage oraz uporządkowaną historię interakcji — **bez tworzenia pełnej dokumentacji medycznej i bez konieczności budowania ciężkiej infrastruktury**.
+> **[СКРИНШОТ: Общая схема бизнес-логики приложения]**
 
----
+## Problem Statement (Zaktualizowany)
 
-# **Cele Produktowe (priorytetowane)**
-
-1. **Szybka interpretacja objawów** — zwięzłe wyjaśnienie, co może oznaczać opis użytkownika.
-2. **Uporządkowana komunikacja** — jedno miejsce kontaktu zamiast wielu niespójnych źródeł.
-3. **Minimalna historia interakcji** — krótki wgląd w poprzednie rozmowy, bez gromadzenia pełnych danych zdrowotnych.
-4. **Podstawowy triage** — trzy poziomy pilności z krótkim uzasadnieniem.
-5. **Przejrzystość działania narzędzia** — jasne granice funkcjonalne, zrozumiała informacja o tym, czego system nie robi.
+Lekarze tracą do 40% czasu wizyty na manualną analizę obrazów diagnostycznych, wprowadzanie danych do wielu niepołączonych systemów oraz tłumaczenie pacjentom skomplikowanej terminologii medycznej.
+Brakuje jednego, zintegrowanego narzędzia, które łączyłoby **wizualną analizę AI**, **automatyczne raportowanie** oraz **centralną bazę pacjentów**, pozwalając na szybki triage i generowanie zrozumiałych wyjaśnień w czasie rzeczywistym.
 
 ---
 
-# **Zakres MVP**
+## Cele Produktowe
 
-### **1. Moduł konsultacji tekstowej**
-
-* wpis objawów przez użytkownika
-* generowana odpowiedź o ustrukturyzowanej formie
-* krótkie zalecenia dalszych kroków niewymagające interpretacji medycznej
-* stały szablon komunikacji, który zapobiega nadinterpretacjom
-
-### **2. Podstawowy triage**
-
-* trzy poziomy pilności: **NIEPILNE / PILNE / BARDZO PILNE**
-* krótkie uzasadnienie w oparciu o opisane objawy
-* zero elementów zastępujących decyzję kliniczną
-
-### **3. Minimalna historia interakcji**
-
-* lista ostatnich konsultacji w obrębie trwającej sesji
-* przejrzysty zapis rozmowy bez jakiegokolwiek budowania dokumentacji medycznej
-* projekt celowo redukcyjny, nie magazynowy
-
-### **4. Warstwa zaufania w wersji podstawowej**
-
-* prosty opis zasad działania narzędzia (charakter edukacyjny, ograniczenia)
-* komunikaty o braku charakteru diagnostycznego
-* zachowanie minimalnej sesji bez budowania trwałych profili użytkowników
+1. **Automatyzacja Diagnozy Wstępnej** — wykorzystanie Computer Vision (TorchXRayVision) do natychmiastowego wykrywania patologii na zdjęciach RTG.
+2. **Centralizacja Danych** — zastąpienie rozproszonych notatek jedną cyfrową kartoteką pacjenta (PostgreSQL).
+3. **Wsparcie Edukacyjne (Explainable AI)** — dostarczenie wizualnych map ciepła (Heatmaps) oraz tekstowych wyjaśnień (LLM), które lekarz może pokazać pacjentowi.
+4. **Bezpieczeństwo i Kontekst** — dostęp do danych tylko dla autoryzowanych użytkowników, z zachowaniem historii leczenia przy każdej analizie.
 
 ---
 
-# **Сele na przyszłość**
+## Zakres MVP (Zrealizowany w Kodzie)
 
-1. Integracje z systemami medycznymi (HIS, RIS, PACS).
-2. Rozszerzona warstwa bezpieczeństwa i ochrony danych.
-3. Własna infrastruktura, dedykowane środowiska, pełne logowanie operacyjne.
-4. Zaawansowane moduły rekomendacji terapeutycznych.
-5. Tworzenie kont, rejestracja, trwałe przechowywanie historii.
-6. Moduły wizualne i kompleksowe UI.
-7. Wideokonsultacje, raporty kliniczne, panel administracyjny.
+Poniższe funkcjonalności zostały zaimplementowane w wersji 1.0.
 
----
+### 1. Moduł Uwierzytelniania i Zarządzania Sesją
 
-# **Uzasadnienie wyboru zakresu MVP**
+* **Funkcjonalność:** Logowanie lekarza, obsługa tokenów JWT, ochrona endpointów API.
+* **Cel:** Zapewnienie, że dane medyczne są dostępne tylko dla uprawnionego personelu.
+* **Status w kodzie:** `auth.py`, `login_page.py`.
 
-* umożliwia sprawdzenie realnych zachowań użytkowników w warunkach niskiego ryzyka
-* unika jakichkolwiek elementów wymagających rozbudowanej ochrony danych
-* nie wprowadza funkcji o charakterze medyczno-decyzyjnym
-* pozwala zebrać wystarczającą liczbę scenariuszy użycia, aby zaplanować **Krok 4**
-* utrzymuje projekt w pełnym zakresie edukacyjnym i demonstracyjnym
+> **[СКРИНШОТ: Экран входа в систему (Login Page)]**
 
----
+### 2. Cyfrowa Kartoteka Pacjenta (CRUD)
 
-# **Kryteria sukcesu MVP**
+* **Funkcjonalność:** Tworzenie profili pacjentów, zapisywanie chorób przewlekłych, alergii i przyjmowanych leków.
+* **Technologia:** PostgreSQL + JSONB (elastyczna struktura danych).
+* **Status w kodzie:** `patients.py`, tabela `patients`.
 
-1. Czas uzyskania pierwszej odpowiedzi ≤ 5 minut.
-2. 70% użytkowników ocenia odpowiedź jako „czytelną”.
-3. Użytkownik rozumie, że system nie stawia diagnozy i nie przetwarza dokumentacji medycznej.
-4. Liczba dopytań wynikających z niejasności odpowiedzi maleje o ≥30%.
-5. Struktura triage jest przewidywalna i powtarzalna w ≥90% przypadków.
+> **[СКРИНШОТ: Список пациентов в Dashboard]**
 
----
+### 3. Zaawansowana Analiza Obrazowa
 
-# **Hipotezy do walidacji**
+* **Funkcjonalność:** Przesyłanie plików RTG, detekcja 18 typów patologii (m.in. Pneumonia, Effusion), generowanie map prawdopodobieństwa.
+* **Technologia:** PyTorch, TorchXRayVision, Grad-CAM.
+* **Status w kodzie:** `image_analysis.py`, endpoint `/analyze/`.
 
-1. Użytkownik akceptuje brak kont i brak trwałej historii, jeśli dostaje natychmiastową odpowiedź.
-2. Podstawowy triage obniża liczbę pytań „co dalej?” o co najmniej 50%.
-3. Stała, powtarzalna forma odpowiedzi podnosi zaufanie o ≥20% w testach ankietowych.
+> **[СКРИНШОТ: Результат анализа снимка с наложенной тепловой картой]**
+
+### 4. Inteligentny Asystent i Raportowanie
+
+* **Funkcjonalność:** Automatyczne generowanie opisu badania przez LLM oraz czat kontekstowy pozwalający na zadawanie pytań do wyniku (np. "Jakie leki podać przy tych objawach?").
+* **Status w kodzie:** `report_generation.py`, `chat.py`.
 
 ---
 
-# **Decyzje projektowe**
+## Cele na Przyszłość (Roadmap)
 
-* **Jedno wejście do systemu** — uproszczony czat bez obciążającej warstwy nawigacyjnej.
-* **Jeden szablon odpowiedzi** — objawy → interpretacja → triage → ograniczenia → kolejne kroki.
-* **Charakter edukacyjny** — system działa jak filtr i porządkujący asystent.
+Funkcje przewidziane do rozwoju po weryfikacji MVP:
 
+1. **Integracja HL7/FHIR:** Połączenie z systemami szpitalnymi w celu automatycznego pobierania skierowań.
+2. **Obsługa formatu DICOM:** Bezpośrednie przetwarzanie surowych plików medycznych (obecnie konwersja do obrazów rastrowych).
+3. **Wersja Mobilna:** Aplikacja dla lekarzy wykonujących obchody.
+4. **Moduł Analizy CT/MRI:** Rozszerzenie modeli AI o obrazy trójwymiarowe.
+5. **Audytowalność:** Pełne logi dostępowe (kto i kiedy oglądał dane pacjenta) zgodne z RODO/HIPAA.
+
+---
+
+## Uzasadnienie Wyboru Zakresu MVP
+
+Wybrany zestaw funkcji (Auth + Patient DB + X-Ray AI + Chat) stanowi **minimalny zestaw konieczny** do przeprowadzenia pełnego procesu diagnostycznego w jednym narzędziu.
+Odejście od wersji "statycznej" (bez bazy danych) na rzecz pełnego backendu było konieczne, aby umożliwić **personalizację diagnozy** (uwzględnienie historii chorób przy analizie AI), co stanowi główną wartość dodaną produktu.
+
+---
+
+## Kryteria Sukcesu MVP
+
+1. **Wydajność Systemu:** Czas przetwarzania obrazu i wygenerowania raportu poniżej 10 sekund.
+2. **Poprawność Techniczna:** Backend poprawnie obsługuje współbieżne zapytania (Async I/O).
+3. **Użyteczność:** Lekarz jest w stanie przejść ścieżkę "Logowanie -> Wybór Pacjenta -> Analiza -> Wynik" bez błędów krytycznych.
+4. **Integracja Danych:** System poprawnie łączy wynik z obrazu z danymi tekstowymi z bazy pacjentów w jednym raporcie.
+
+---
+
+## Hipotezy do Walidacji
+
+1. **H1:** Lekarze preferują gotowy draft opisu badania (wygenerowany przez AI) nad pisaniem go od zera (oszczędność czasu > 30%).
+2. **H2:** Wizualizacja obszaru chorobowego (Heatmap) zwiększa zaufanie lekarza do algorytmu w porównaniu do samego wyniku procentowego.
+3. **H3:** Możliwość "rozmowy" z historią choroby pacjenta zmniejsza ryzyko przeoczenia interakcji lekowych.
+
+---
+
+## Decyzje Projektowe (Architectural Decisions)
+
+* **FastAPI vs Django:** Wybrano FastAPI ze względu na wydajność asynchroniczną, kluczową przy obsłudze modeli ML.
+* **Streamlit vs React:** Wybrano Streamlit dla szybkiego prototypowania interfejsu w Pythonie, co pozwoliło zespołowi Backend-heavy dostarczyć działający UI w krótszym czasie.
+* **PostgreSQL (JSONB):** Zastosowano hybrydowy model danych, aby łatwo dodawać nowe pola medyczne (np. nowe typy alergii) bez konieczności migracji schematu całej bazy.
