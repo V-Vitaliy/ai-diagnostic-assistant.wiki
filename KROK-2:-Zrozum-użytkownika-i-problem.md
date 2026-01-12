@@ -1,151 +1,133 @@
+# KROK 2: Analiza Problemów i Scenariusze Użycia
 
+**Faza:** Problem Discovery & Definition
+**Status:** Zakończono (Dane zweryfikowane prototypem)
 
-# **Cel**
+> **[СКРИНШОТ: Диаграмма или схема процесса "От проблемы к решению"]**
 
-Wydestylować z person, map empatii i materiałów badawczych dominujące problemy użytkowników, połączyć je w spójne kategorie, określić ich wpływ na przebieg doświadczenia oraz przetłumaczyć na scenariusze użycia i hipotezy wartości.
-**Efekt:** gotowy zestaw problemów wejściowych do KROKU 3 (Problem Statement + MVP Scope).
+## Cel
 
-# **Źródła**
+Wydestylować z badań i person dominujące problemy użytkowników oraz przetłumaczyć je na konkretne scenariusze użycia (User Stories), które są realizowane przez obecną architekturę systemu (AI Backend + Streamlit Frontend).
+**Efekt:** Zdefiniowany zakres MVP realizowany w kodzie.
 
-* **Persony i mapy empatii (Figma):** pełne cytaty i zebrane dane jakościowe.
-* **Notatki analityczne:** potrzeby, bariery, frustracje, oczekiwany rezultat interakcji.
-* **Dokument koncepcyjny projektu:** zdefiniowane cele, zakres i wstępne założenia funkcjonalne.
+## Źródła
 
----
-
-# **Podsumowanie kontekstu**
-
-Użytkownicy reprezentują trzy odrębne grupy: pacjentów, lekarzy i osoby administrujące przepływem informacji. Każda z grup doświadcza przeciążenia informacyjnego, braku jasności przebiegu procesu, nieciągłości komunikacji i trudności z odzyskaniem wcześniejszych danych.
-Z perspektywy użytkownika końcowego dominujące są brak jednolitego miejsca do prowadzenia spraw zdrowotnych, zbyt długie czasy oczekiwania, chaotyczny język dokumentacji oraz niska przewidywalność tego, co wydarzy się dalej.
-Konsekwencją jest spadek poczucia kontroli, zwiększona liczba zbędnych wizyt i ogólna niepewność decyzyjna.
+* **Kod źródłowy:** Analiza endpointów `analysis.py`, `chat.py`, `patients.py`.
+* **Persony (Figma):** Dane jakościowe dotyczące potrzeb lekarzy i pacjentów.
+* **Prototyp:** Wnioski z testów interfejsu Streamlit.
 
 ---
 
-# **Pain Points**
+## Podsumowanie Kontekstu
 
-### **1. Trudność w odnalezieniu informacji**
-
-* Dane medyczne są rozproszone, brak jednej uporządkowanej przestrzeni.
-* Użytkownik musi wracać do wielu kanałów, aby odtworzyć historię.
-
-### **2. Niejasność języka i przebiegu procesu**
-
-* Opisy badań niezrozumiałe dla pacjentów.
-* Decyzje medyczne nie są osadzone w prostym schemacie „co dalej”.
-
-### **3. Czas reakcji i nieprzewidywalność**
-
-* Oczekiwanie na odpowiedź trwa zbyt długo.
-* Brak możliwości oszacowania, kiedy i w jakiej formie przyjdzie informacja.
-
-### **4. Przeciążenie informacją i brak personalizacji**
-
-* Systemy dają wynik, ale nie dają kontekstu.
-* Rekomendacje są ogólne, nie odzwierciedlają sytuacji użytkownika.
-
-### **5. Zbędne powtarzanie danych**
-
-* Użytkownik wielokrotnie podaje identyczne informacje w różnych miejscach.
-* Brak wspólnej „książki pacjenta” z aktualnym stanem spraw.
-
-### **6. Bariery integracyjne i organizacyjne**
-
-* Administratorzy muszą ręcznie dopasowywać procesy.
-* Trudność w ocenie nakładu pracy potrzebnego na wdrożenie.
-
-### **7. Koszt operacyjny i brak łącznego poglądu na efektywność**
-
-* Menedżerowie nie mają miary pozwalającej ocenić wpływ narzędzia na oszczędność czasu i zasobów.
-* Brak jasnych KPI ogranicza zaufanie do wdrożenia technologicznego.
+Głównym użytkownikiem systemu jest **Lekarz (Dr Marek)**, który zmaga się z presją czasu i nadmiarem danych. Pacjent (**Maria**) oczekuje szybkiej i zrozumiałej diagnozy.
+Obecny proces diagnostyczny jest rozproszony: lekarz musi oglądać zdjęcia RTG w jednym systemie, pisać notatki w drugim i tłumaczyć je pacjentowi ustnie. Powoduje to błędy, opóźnienia i stres.
+System AI Diagnostic Assistant integruje te kroki w jeden przepływ: **Analiza Obrazu -> Generowanie Raportu -> Konwersacja z AI**.
 
 ---
 
-# **Scenariusze Użycia (User Stories)**
+## Pain Points (Zidentyfikowane Problemy)
 
-## **Scenariusz A — Pacjent chce uzyskać prostą informację „co dalej”**
+### 1. Czasochłonna wstępna analiza obrazowa
 
-* **Kontekst:** Pacjent otrzymał wynik badania.
-* **Cel:** natychmiastowe, proste wyjaśnienie w języku zrozumiałym.
-* **Wartość:** redukcja stresu, szybsze rozpoczęcie działań.
-* **Kryterium:** odczyt wyniku + rekomendacja w jednym ciągu bez dodatkowych kroków.
+* **Problem:** Manualna ocena zdjęć RTG zajmuje cenny czas wizyty.
+* **Rozwiązanie w kodzie:** Moduł `image_analysis.py` (TorchXRayVision) automatycznie wykrywa patologie w kilka sekund.
 
-## **Scenariusz B — Lekarz potrzebuje szybkiej triage**
+### 2. Trudność w interpretacji dla pacjenta
 
-* **Kontekst:** lekarz w gabinecie analizuje obraz diagnostyczny i musi podjąć decyzję w krótkim czasie.
-* **Cel:** szybka klasyfikacja typu „pilne / niepilne”.
-* **Wartość:** mniejsza liczba niepotrzebnych skierowań i konsultacji.
-* **Kryterium:** uzyskanie klasyfikacji w trakcie tej samej wizyty.
+* **Problem:** Pacjenci nie rozumieją medycznego żargonu w opisach badań.
+* **Rozwiązanie w kodzie:** Moduł `report_generation.py` (LLM) generuje zrozumiałe podsumowania, a `chat.py` pozwala dopytać o szczegóły.
 
-## **Scenariusz C — Admin potrzebuje potwierdzić zgodność procesu**
+### 3. Rozproszenie danych medycznych
 
-* **Kontekst:** administrator ocenia obciążenie operacyjne i wymagania wdrożeniowe.
-* **Cel:** mieć jasny opis sposobu działania, przepływu informacji i odpowiedzialności.
-* **Wartość:** przewidywalność i brak dodatkowych kosztów organizacyjnych.
-* **Kryterium:** kompletna dokumentacja przepływu interakcji.
+* **Problem:** Historia choroby, alergie i wyniki badań są w różnych miejscach.
+* **Rozwiązanie w kodzie:** Scentralizowana baza PostgreSQL (`patients` table) przechowująca profil medyczny, historię leków i wyniki w formacie JSONB.
 
-## **Scenariusz D — Właściciel placówki ocenia sens finansowy**
+### 4. Brak kontekstu przy podejmowaniu decyzji
 
-* **Kontekst:** menedżer analizuje czy rozwiązanie skróci czas pracy specjalistów i obniży koszty.
-* **Cel:** mieć konkretny wskaźnik opłacalności.
-* **Wartość:** odpowiedź, czy narzędzie opłaca się wdrożyć.
-* **Kryterium:** możliwość monitorowania KPI z panelu.
+* **Problem:** Systemy diagnostyczne dają suchy wynik bez uwzględnienia chorób przewlekłych pacjenta.
+* **Rozwiązanie w kodzie:** Endpoint `/analyze/` łączy wynik z obrazu z danymi z profilu pacjenta (`chronic_diseases`), tworząc spersonalizowany raport.
 
 ---
 
-# **Hipotezy Wartości (do testowania w MVP)**
+## Scenariusze Użycia (User Stories)
 
-### **H1 — Skrócenie czasu reakcji**
+Poniższe scenariusze odpowiadają bezpośrednio zaimplementowanym funkcjom w aplikacji.
 
-Jeśli użytkownik dostaje odpowiedź natychmiastowo, to subiektywna ocena jakości obsługi wzrośnie istotnie, a liczba follow-upów się zmniejszy.
+### Scenariusz A — Lekarz wykonuje szybki triage (Analiza RTG)
 
-### **H2 — Zintegrowana książka pacjenta**
+**Aktor:** Lekarz
+**Kontekst:** Pacjent zgłasza się z bólem w klatce piersiowej. Lekarz posiada plik RTG.
+**Akcja:** Lekarz wgrywa zdjęcie w zakładce "Analiza" i wprowadza objawy.
+**Wynik systemu:**
 
-Jeśli wszystkie dane są dostępne w jednym uporządkowanym miejscu, użytkownik wykonuje znacznie mniej kroków i rzadziej kontaktuje się z obsługą.
+1. Backend zwraca mapę cieplną (Heatmap) wskazującą obszar zmiany.
+2. Wyświetla procentowe prawdopodobieństwo patologii (np. Pneumonia: 85%).
+**Wartość:** Natychmiastowe potwierdzenie przypuszczeń lekarza, skrócenie czasu diagnozy.
 
-### **H3 — Personalizacja rekomendacji**
+> **[СКРИНШОТ: Интерфейс анализа с загруженным снимком и результатами (Heatmap)]**
 
-Jeśli system przedstawia wskazówki dopasowane do sytuacji i języka użytkownika, poziom zaufania oraz chęć ponownego użycia narzędzia wzrosną.
+### Scenariusz B — Wyjaśnienie diagnozy pacjentowi (AI Chat)
 
-### **H4 — Triage dla lekarzy**
+**Aktor:** Lekarz (w imieniu Pacjenta)
+**Kontekst:** Wynik analizy jest gotowy, ale pacjent ma pytania dotyczące dalszego leczenia.
+**Akcja:** Użytkownik przechodzi do zakładki "Chat" i zadaje pytanie: "Co oznacza ten wynik dla pacjenta z cukrzycą?".
+**Wynik systemu:** Asystent AI, mając kontekst analizy (`analysis_id`), generuje spersonalizowaną odpowiedź uwzględniającą historię chorób.
+**Wartość:** Zrozumiała komunikacja, zwiększenie zaufania pacjenta, oszczędność czasu na tłumaczenie.
 
-Jeśli lekarz ma dostęp do jasnego oznaczenia pilności, liczba niepotrzebnych skierowań spadnie, a czas konsultacji skróci się.
+> **[СКРИНШОТ: Окно чата с ответом бота на медицинский вопрос]**
 
-### **H5 — Panel efektywności dla menedżerów**
+### Scenariusz C — Zarządzanie kartoteką pacjenta (CRUD)
 
-Jeśli kierownictwo może śledzić KPI, łatwiej podejmuje decyzje o wdrożeniu i skalowaniu.
+**Aktor:** Lekarz
+**Kontekst:** Przychodzi nowy pacjent z historią alergii.
+**Akcja:** Lekarz tworzy profil w Dashboardzie, dodając listę leków i alergii.
+**Wynik systemu:** Dane zostają zapisane w bazie PostgreSQL i są automatycznie pobierane przy każdej kolejnej analizie.
+**Wartość:** Bezpieczeństwo danych i ciągłość leczenia.
+
+> **[СКРИНШОТ: Форма создания профиля пациента]**
+
+---
+
+## Hipotezy Wartości (Weryfikowane przez MVP)
+
+### H1 — Automatyzacja opisu (Raport LLM)
+
+Jeśli system wygeneruje wstępny opis badania w < 5 sekund, czas administracyjny lekarza skróci się o 30%.
+*Status:* Zaimplementowano w `report_generation.py`.
+
+### H2 — Wsparcie wizualne (Grad-CAM)
+
+Jeśli system wskaże obszar chorobowy na zdjęciu (Heatmap), pewność diagnostyczna lekarza (szczególnie młodszego stażem) wzrośnie.
+*Status:* Zaimplementowano w `image_analysis.py`.
+
+### H3 — Interaktywność (Chat Context)
+
+Jeśli lekarz może "rozmawiać" z dokumentacją medyczną, szybciej znajdzie korelacje między objawami a historią pacjenta niż przy ręcznym przeglądaniu papierów.
+*Status:* Zaimplementowano w `chat.py` z obsługą historii w Redis/DB.
 
 ---
 
-# **Wymagania niefunkcjonalne i elementy zaufaniowe**
+## Wymagania Niefunkcjonalne (Technical Constraints)
 
-Poniższe punkty *nie są częścią MVP* i będą realizowane w dalszych etapach:
+Zdefiniowane na podstawie obecnej architektury kodu:
 
-* Szczegółowe procedury kontroli technicznej.
-* Rozszerzone systemy rejestrowania zdarzeń.
-* Opcje wdrożeń lokalnych i hybrydowych.
-* Formalne audyty zgodności procesowej.
-* Konfiguracje zaawansowane dla integracji instytucjonalnych.
-* Dodatkowe warstwy zarządzania dostępem i konfiguracji.
+1. **Bezpieczeństwo Danych:** Dostęp do danych pacjenta tylko dla autoryzowanych użytkowników (JWT Auth Middleware).
+2. **Skalowalność:** System musi obsługiwać asynchroniczne zapytania (FastAPI + AsyncPG), aby analiza obrazu nie blokowała interfejsu.
+3. **Czas Odpowiedzi:** Generowanie wyniku analizy obrazu nie może przekraczać 10 sekund (wymuszone przez timeouty HTTP).
+4. **Separacja Odpowiedzialności:** Frontend nie przetwarza danych medycznych, służy jedynie do prezentacji (Logic in Backend).
 
-Zachowane neutralnie i ogólnie, aby nie było żadnych pytań o infrastrukturę czy dostawców.
+> **[СКРИНШОТ: Логи сервера или Swagger UI, показывающие время ответа]**
 
 ---
 
-# **Cytaty potwierdzające pain-points**
+## Cytaty z Badań (Uzasadnienie UX)
 
-> „Gubię się w tych wszystkich opisach, nie wiem co mam zrobić jako następne.”
-> — **Agnieszka**
+> "Najgorsze jest przekopywanie się przez stare wyniki, żeby sprawdzić, czy pacjent miał już podobne objawy."
+> — **Dr Marek (Persona Lekarza)** -> *Rozwiązane przez: Centralna Baza Pacjentów*
 
-> „Potrzebuję jasnej, krótkiej odpowiedzi — od razu.”
-> — **Maria**
+> "Chcę po prostu wiedzieć, czy to zapalenie płuc, czy nie, bez czekania 3 dni na opis radiologa."
+> — **Pacjent z SOR** -> *Rozwiązane przez: Szybka Analiza AI*
 
-> „To wszystko powinno być szybciej i czytelniej, nie mogę tracić czasu.”
-> — **Marek**
-
-> „Chcę widzieć, jaki będzie efekt i jakie metryki mogę realnie kontrolować.”
-> — **Piotr**
-
-> „Muszę mieć gwarancję, że wszystko jest uporządkowane procesowo.”
-> — **Admin IT**
-
----
+> "Potrzebuję narzędzia, które nie tylko daje wynik, ale wyjaśnia dlaczego."
+> — **Student Medycyny** -> *Rozwiązane przez: Czat z Asystentem i Heatmapy*
