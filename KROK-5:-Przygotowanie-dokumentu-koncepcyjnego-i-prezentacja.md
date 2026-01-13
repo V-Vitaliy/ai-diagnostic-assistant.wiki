@@ -2,7 +2,6 @@
 **Faza:** Development & Implementation  
 **Status:** W trakcie (Core MVP zrealizowane)
 
-> [СКРИНШОТ: Diagram Gantta lub Timeline projektu]
 
 ---
 
@@ -85,7 +84,7 @@ Opis: Ekran wykonywania diagnozy.
 - Wizualizacja: obraz oryginalny vs heatmapa  
 - Sekcja czatu kontekstowego z asystentem AI  
 
-> [СКРИНШОТ: Zrzut kodu lub struktura commitów na GitHub]
+> [СКРИНШОТ]
 
 ---
 
