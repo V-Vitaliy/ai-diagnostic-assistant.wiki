@@ -2,9 +2,7 @@
 
 **Wersja:** 1.0 (Draft Strategiczny)  
 **Status:** Planowanie Rynkowe  
-
-> [СКРИНШОТ: Wizualizacja Business Model Canvas]
-
+<img width="1200" height="700" alt="unnamed" src="https://github.com/user-attachments/assets/4651a4a5-2763-47e9-b845-f8e57593c8fb" />
 ---
 
 ## 1. Strategia Biznesowa (Business Strategy)
@@ -100,7 +98,6 @@ Pozyskanie 3 partnerskich klinik do darmowego pilotażu.
   - Demo aplikacji (Streamlit)
   - Targi innowacji medycznych
 
-> [СКРИНШОТ: Mapa interesariuszy / lejek sprzedażowy B2B]
 
 ---
 
@@ -198,4 +195,5 @@ Pozyskanie 3 partnerskich klinik do darmowego pilotażu.
 - Pierwsze płatne wdrożenia
 - Rozbudowa zespołu (sprzedaż, support)
 
-> [СКРИНШОТ: Oś czasu z kamieniami milowymi]
+
+<img width="1000" height="500" alt="unnamed" src="https://github.com/user-attachments/assets/4fb16163-72d0-439e-8d66-8d89a136db0e" />
