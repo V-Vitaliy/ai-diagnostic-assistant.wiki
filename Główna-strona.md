@@ -84,7 +84,7 @@ System został zaprojektowany w architekturze klient-serwer z wykorzystaniem kon
 * **Backend (FastAPI):** Warstwa logiki biznesowej, obsługi API i przetwarzania AI.
 * **Database (PostgreSQL):** Warstwa trwałego przechowywania danych relacyjnych i dokumentowych (JSONB).
 
-<img width="1000" height="600" alt="unnamed" src="https://github.com/user-attachments/assets/48b5616f-b0fe-43ff-9748-90978681a74f" />
+<img width=100% height=50% alt="unnamed" src="https://github.com/user-attachments/assets/48b5616f-b0fe-43ff-9748-90978681a74f" />
 
 
 ## 2. Frontend (Streamlit)
@@ -180,8 +180,6 @@ backend/app/
 
 **Silnik:** PostgreSQL (z obsługą typów JSONB)
 **Podejście:** Hybrydowe (Relacyjne + Dokumentowe)
-
-> **[СКРИНШОТ: ER-диаграмма (схема базы данных)]**
 
 ## Schemat Relacji
 
