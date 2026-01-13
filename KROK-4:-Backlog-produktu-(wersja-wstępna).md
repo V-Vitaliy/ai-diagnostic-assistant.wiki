@@ -1,70 +1,101 @@
-# Cel
-Wybrać minimalny, ale kompletny zestaw funkcji, który rozwiązuje kluczowy problem z KROK 3 i umożliwia przetestowanie hipotez wartości. Priorytetyzacja oparta na:  
+# KROK 4: Backlog Produktu i Priorytetyzacja (MoSCoW)
 
-**wpływie na wartość**, 
-**krytyczności dla scenariuszy użycia**, 
-**kosztach wdrożenia**
+**Faza:** Product Planning & Execution  
+**Status:** Zakończono (funkcje zaimplementowane w kodzie)
 
----
-
-# Kryteria priorytetyzacji
-**MUST HAVE** – absolutnie konieczne do przetestowania hipotez i realizacji głównego scenariusza.  
-**SHOULD HAVE** – podnosi wartość MVP, ale nie jest krytyczne.  
-**COULD HAVE** – opcjonalne dodatki, odkładane na później.  
-**WON’T HAVE YET (na MVP)** – zbyt kosztowne, zbyt skomplikowane, niepotrzebne na tym etapie.
+> [СКРИНШОТ: Widok Kanban-boardu projektu w GitHub Projects lub Jira]
 
 ---
 
-# Priorytetyzacja funkcji
+## Cel
 
-## MUST HAVE (MVP)
-- Czat z odpowiedzią AI  
-- Interpretacja wyników badań w prostym języku  
-- Strukturalna odpowiedź („co to znaczy / co robić / kiedy pilne”)  
-- UI 
-- Lokalna książka pacjenta
-- Podstawowa personalizacja kontekstowa
-
-### SHOULD HAVE (druga kolejność)
-- Triage PILNE/NIEPILNE dla lekarzy  
-- Konfiguracja on-premise (jako opcja instalacji, plan na przyszłość)  
-- Audytowalność podstawowych logów technicznych  
-- Prosty onboarding bez rejestracji  
-
-### COULD HAVE (opcjonalne)
-- Eksport PDF  
-- Tryb „wersja dla kliniki” z mini dashboardem  
-- Ulepszone modele personalizacji  
-- Minimalne statystyki użycia offline  
-
-### WON'T HAVE YET (na MVP – odłożone)
-- Integracja z HIS  
-- Zaawansowane workflow kliniczne  
-- Rozbudowany panel administracyjny  
-- Dashboard ROI dla kierownika  
-- Obsługa wielu profili użytkownika na jednym koncie  
+Wybrać zestaw funkcjonalności umożliwiający **pełne przejście ścieżki diagnostycznej** (od logowania do wyniku) z użyciem dostępnych technologii: **Python, PyTorch, SQL**.  
+Priorytetem jest **balans między złożonością modeli AI a wydajnością aplikacji webowej**.
 
 ---
 
-# Wybrany zakres MVP (ostateczny)
+## Kryteria Priorytetyzacji
 
-**MVP zawiera:**  
-- Czat   
-- Strukturalna odpowiedź  
-- UI  
-- Podstawowe bezpieczeństwo: szyfrowanie + brak zapisu danych  
-- Tryb prywatny  
-- Lokalna historia zapytań  
-- Podstawowa personalizacja kontekstowa 
+- **MUST HAVE** – Funkcje krytyczne dla działania systemu  
+  *(logowanie, baza danych, analiza RTG)*
+
+- **SHOULD HAVE** – Istotne dla UX, ale nieblokujące diagnozy  
+  *(np. eksport PDF, filtry)*
+
+- **COULD HAVE** – Funkcje dodatkowe, jeśli pozwoli czas  
+  *(np. DICOM, dark mode)*
+
+- **WON’T HAVE YET** – Zbyt kosztowne lub wymagające certyfikacji medycznej
 
 ---
 
-# Związek z hipotezami wartości
+## Priorytetyzacja Funkcji (MoSCoW)
 
-| Hipoteza | Jak adresuje ją MVP |
-|----------|------------------|
-| Skrócenie czasu odpowiedzi o 50% | Czat + generowanie natychmiastowych odpowiedzi |
-| Zrozumiałość informacji | Interpretacja + struktura odpowiedzi |
-| Redukcja follow-upów o 30% | Personalizacja kontekstowa + jasne wskazówki |
-| Fragmentacja danych | Lokalna książka pacjenta |
-| Zaufanie / bezpieczeństwo | Brak zapisu danych + szyfrowanie |
+### MUST HAVE — MVP (zrealizowane w kodzie)
+
+- **System Uwierzytelniania (Auth)**  
+  Logowanie lekarza, JWT, ochrona danych pacjenta
+
+- **Centralna Baza Pacjentów (PostgreSQL)**  
+  CRUD profili pacjentów, historia chorób i leków
+
+- **Silnik Analizy Obrazu (AI Core)**  
+  TorchXRayVision, detekcja patologii, heatmapy
+
+- **Interfejs Diagnostyczny (UI)**  
+  Streamlit dashboard do uploadu plików i wizualizacji wyników
+
+- **Czat Kontekstowy**  
+  Asystent AI odpowiadający na podstawie analizy i danych pacjenta
+
+> [СКРИНШОТ: Backlog — tickety ze statusem **Done**]
+
+---
+
+### SHOULD HAVE — Druga kolejność (w planach)
+
+- **Eksport Raportów** – PDF z podsumowaniem badania  
+- **Obsługa DICOM** – bezpośrednie czytanie `.dcm`  
+- **Panel Administracyjny** – zarządzanie kontami lekarzy  
+- **Statystyki Użycia** – liczba analiz / miesiąc
+
+---
+
+### COULD HAVE — Opcjonalne
+
+- **Wersja Mobilna** – interfejs na tablety  
+- **Integracja z E-Receptą** – sugestie kodów recept  
+- **Voice-to-Text** – dyktowanie objawów
+
+---
+
+### WON’T HAVE YET — Odłożone
+
+- **Integracja HL7 / FHIR** – zbyt duża złożoność na semestr  
+- **Moduł Płatności** – projekt jako narzędzie wewnętrzne, nie SaaS
+
+---
+
+## Wybrany Zakres MVP (Ostateczny)
+
+Wersja wdrożeniowa **v1.0** obejmuje zamknięty obieg danych:
+
+- **Bezpieczeństwo:** FastAPI Security (OAuth2 + Bearer Token)  
+- **Dane:** PostgreSQL + AsyncPG  
+- **Inteligencja:** Computer Vision + LLM (chat, raporty)  
+- **Interfejs:** Streamlit (SPA)
+
+> [СКРИНШОТ: Struktura plików projektu — tree view]
+
+---
+
+## Związek z Hipotezami Wartości
+
+| Hipoteza Biznesowa | Rozwiązanie w Kodzie | Wynik (Value) |
+|-------------------|---------------------|---------------|
+| Skrócenie czasu diagnozy | `image_analysis.py` (auto-detekcja) | Wynik < 5 sekund |
+| Redukcja błędów ludzkich | `chat.py` (kontekst kliniczny) | Ostrzeżenia o korelacjach |
+| Centralizacja wiedzy | `patients.py` (PostgreSQL) | Brak papierowych notatek |
+| Zrozumiałość dla pacjenta | `report_generation.py` (LLM) | Język niemedyczny |
+| Bezpieczeństwo danych | `auth.py` (JWT middleware) | Zgodność z RODO |
+
