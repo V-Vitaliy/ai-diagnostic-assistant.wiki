@@ -1,5 +1,3 @@
-# KROK 4: Backlog Produktu i Priorytetyzacja (MoSCoW)
-
 **Faza:** Product Planning & Execution  
 **Status:** Zakończono (funkcje zaimplementowane w kodzie)
 
