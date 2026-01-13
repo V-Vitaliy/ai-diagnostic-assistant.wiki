@@ -1,5 +1,3 @@
-# KROK 2: Analiza Problemów i Scenariusze Użycia
-
 **Faza:** Problem Discovery & Definition
 **Status:** Zakończono (Dane zweryfikowane prototypem)
 
