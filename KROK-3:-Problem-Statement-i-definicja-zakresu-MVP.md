@@ -62,6 +62,9 @@ Funkcje przewidziane do rozwoju po weryfikacji MVP:
 4. **Moduł Analizy CT/MRI:** Rozszerzenie modeli AI o obrazy trójwymiarowe.
 5. **Audytowalność:** Pełne logi dostępowe (kto i kiedy oglądał dane pacjenta) zgodne z RODO/HIPAA.
 
+<img width=100% height=50% alt="unnamed" src="https://github.com/user-attachments/assets/ee470d78-4bf2-4b0e-af02-5a6d0adcb5a0" />
+
+
 ---
 
 ## Uzasadnienie Wyboru Zakresu MVP
