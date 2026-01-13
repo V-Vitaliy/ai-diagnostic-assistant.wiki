@@ -1,7 +1,7 @@
 **Faza:** Problem Discovery & Definition
 **Status:** Zakończono (Dane zweryfikowane prototypem)
 
-> **[СКРИНШОТ: Диаграмма или схема процесса "От проблемы к решению"]**
+<img width=100% height=50% alt="unnamed" src="https://github.com/user-attachments/assets/b30c9286-08af-474a-8abe-2f4a9f74cc5b" />
 
 ## Cel
 
@@ -115,7 +115,7 @@ Zdefiniowane na podstawie obecnej architektury kodu:
 3. **Czas Odpowiedzi:** Generowanie wyniku analizy obrazu nie może przekraczać 10 sekund (wymuszone przez timeouty HTTP).
 4. **Separacja Odpowiedzialności:** Frontend nie przetwarza danych medycznych, służy jedynie do prezentacji (Logic in Backend).
 
-> **[СКРИНШОТ: Логи сервера или Swagger UI, показывающие время ответа]**
+> **[СКРИНШОТ: Логи сервера]**
 
 ---
 
