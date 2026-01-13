@@ -3,7 +3,7 @@
 **Kurs:** Projekt interdyscyplinarny (semestr V)
 **Status:** W trakcie realizacji (Etap Wdrożenia i Dokumentacji)
 
-> **[СКРИНШОТ: Логотип проекта или главный баннер]**
+> **[СКРИНШОТ: главный баннер]**
 
 ## Szybkie Linki
 
@@ -84,7 +84,8 @@ System został zaprojektowany w architekturze klient-serwer z wykorzystaniem kon
 * **Backend (FastAPI):** Warstwa logiki biznesowej, obsługi API i przetwarzania AI.
 * **Database (PostgreSQL):** Warstwa trwałego przechowywania danych relacyjnych i dokumentowych (JSONB).
 
-> **[СКРИНШОТ: Диаграмма общей архитектуры (Frontend -> Backend -> DB)]**
+<img width="1000" height="600" alt="unnamed" src="https://github.com/user-attachments/assets/48b5616f-b0fe-43ff-9748-90978681a74f" />
+
 
 ## 2. Frontend (Streamlit)
 
@@ -101,7 +102,7 @@ Aplikacja kliencka implementuje architekturę Single Page Application (SPA) z za
 * **Session State Management:** Globalne zarządzanie stanem aplikacji (dane pacjenta, historia czatu, tokeny autoryzacyjne) w obiekcie `st.session_state`.
 * **Routing System:** Dynamiczne przełączanie widoków w oparciu o stan sesji (`page` variable).
 
-> **[СКРИНШОТ: Главная страница интерфейса (Dashboard)]**
+> **[СКРИНШОТ: Главная страница интерфейса]**
 
 ## 3. Backend (FastAPI)
 
@@ -161,7 +162,7 @@ backend/app/
 
 * `POST /chat/` – Interakcja z asystentem AI w kontekście konkretnego pacjenta lub analizy.
 
-> **[СКРИНШОТ: Swagger UI (/docs) с открытыми эндпоинтами]**
+> **[СКРИНШОТ]**
 
 ## 4. Przepływ Danych (Data Flow)
 
