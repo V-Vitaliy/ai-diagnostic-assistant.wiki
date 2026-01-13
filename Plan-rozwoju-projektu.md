@@ -1,99 +1,201 @@
+# Plan Rozwoju Biznesowego i Strategicznego
 
-Projekt rozwija się w trzech jasno zdefiniowanych etapach, bez wdrażania elementów wymagających własnej infrastruktury serwerowej. Priorytetem pozostaje rozwój funkcji realnie wykonalnych w środowisku akademickim.
+**Wersja:** 1.0 (Draft Strategiczny)  
+**Status:** Planowanie Rynkowe  
 
-### Etap 1 — Utrwalenie MVP
-– stabilizacja modułu interpretacji badań  
-– poprawa jakości odpowiedzi modelu  
-– dopracowanie strukturalnych sekcji odpowiedzi  
-– optymalizacja UI zgodnie z makietą  
-– rozszerzenie testów jednostkowych  
-– rozszerzenie historii interakcji  
-
-Cel: stworzyć stabilny, w pełni działający prototyp w przeglądarce.
-
-### Etap 2 — Rozszerzenia użytkowe
-– dodanie prostego triage PILNE / NIEPILNE  
-– wprowadzenie onboardingu UI  
-– wprowadzenie lokalnych logów  
-– wdrożenie eksportu PDF działającego lokalnie  
-– dodanie prostego panelu statystyk UI  
-
-Cel: zwiększyć użyteczność bez wprowadzania ryzykownych funkcji backendowych.
-
-### Etap 3 — Kierunki dalszego rozwoju
-Elementy wymagające pełnej własnej infrastruktury — zapisane jako przyszłe kierunki rozwoju, możliwe do realizacji dopiero w warunkach produkcyjnych:  
-– pełne szyfrowanie danych  
-– model uruchamiany lokalnie/offline  
-– brak połączeń zewnętrznych  
-– integracje systemowe (HIS, panel admina, archiwizacja)  
-– rozszerzone mechanizmy prywatności i zgodności regulacyjnej  
-
-Cel: umożliwić przyszłą modernizację bez deklarowania niewykonalnych prac w ramach projektu uczelnianego.
+> [СКРИНШОТ: Wizualizacja Business Model Canvas]
 
 ---
 
-## Plan optymalizacji w przyszłości
+## 1. Strategia Biznesowa (Business Strategy)
 
-– poprawa efektywności UI poprzez caching lokalny  
-– redukcja liczby zapytań do modelu (jedno zapytanie → wiele sekcji)  
-– uproszczenie pipeline’u interpretacji, aby skrócić czas generowania odpowiedzi  
-– dodanie walidatora wejścia redukującego błędy w odpowiedziach AI  
-– rozszerzenie słownika medycznego używanego przez model  
-– standaryzacja formatów JSON wykorzystywanych przez UI  
+### Model Biznesowy
+**B2B SaaS (Software as a Service)**  
 
-Optymalizacje mają na celu redukcję złożoności projektu oraz zwiększenie przewidywalności wyników.
+Produkt nie jest kierowany bezpośrednio do pacjentów (brak B2C) ze względu na:
+- bariery prawne,
+- brak dostępu pacjentów do surowych danych medycznych (DICOM/RTG).
 
----
-
-## Plan marketingowy
-
-Projekt ma charakter demonstracyjny, jednak można przygotować strategię ekspozycji, która wygląda realistycznie i nie wzbudzi pytań o zgodność z prawem. Plan opiera się na prezentacji koncepcji, a nie wdrażaniu gotowego produktu medycznego.
-
-### 1. Pozycjonowanie projektu
-– narzędzie wspierające wstępną interpretację badań  
-– „asystent edukacyjny” pomagający zrozumieć wyniki  
-– prototyp UI dla przyszłych systemów diagnostycznych  
-
-Celem jest pokazanie wartości edukacyjnej, a nie klinicznej.
-
-### 2. Grupa odbiorców
-– studenci kierunków IT i medycznych  
-– wykładowcy i osoby oceniające projekty  
-– osoby zainteresowane AI w diagnostyce  
-– potencjalni partnerzy akademiccy  
-– środowiska hackathonowe  
-
-Brak ekspozycji na rynek komercyjny — projekt pozostaje prototypem.
-
-### 3. Kanały dotarcia
-– GitHub z dobrze zorganizowaną wiki  
-– prezentacje projektowe  
-– makiety w Figmie  
-– krótkie demo dla wykładowców  
-– dokumentacja opisująca strukturę i podejście AI  
-– wpisy na forach akademickich (opcjonalne)  
-
-Wszystkie kanały są bezpieczne i nie wymagają zgodności regulacyjnej.
-
-### 4. Główne przekazy
-– nacisk na „wyjaśnianie i edukowanie”, nie diagnozę  
-– całkowity brak backendu → brak ryzyka związanego z danymi  
-– projekt jako baza pod przyszłe systemy  
-– przejrzysty interfejs jako kluczowa wartość  
-
-Język przekazu ma być neutralny, techniczny, bez obietnic medycznych.
-
-### 5. Strategia prezentacji projektu
-– pokazać działanie MVP: wklejenie wyniku → strukturalna odpowiedź  
-– zaprezentować backlog oraz przyszłe kierunki rozwoju  
-– podkreślić brak przetwarzania danych poza urządzeniem podczas testów  
-– przedstawić jasną ścieżkę rozwoju technologicznego  
-
-Strategia pomaga uzyskać maksymalną ocenę, bez deklarowania funkcji, których nie da się stworzyć na studiach.
+**Klient docelowy:** placówki medyczne (kliniki, szpitale, centra diagnostyczne).
 
 ---
 
-## 6. Podsumowanie
-Plan rozwoju skupia się na realnym MVP oraz praktycznych rozszerzeniach UI.  
-Optymalizacje wspierają stabilność i przewidywalność działania.  
-Plan marketingowy prezentuje projekt jako edukacyjny prototyp o wysokiej wartości koncepcyjnej, pozbawiony ryzyk technicznych i regulacyjnych.
+### Propozycja Wartości (Value Proposition)
+
+- **Dla Kliniki**
+  - Zwiększenie przepustowości gabinetów o ~30%
+  - Skrócenie czasu opisu badań
+
+- **Dla Lekarza**
+  - „Druga para oczu” (redukcja błędów diagnostycznych)
+  - Automatyzacja tworzenia opisów badań
+
+- **Dla Pacjenta**
+  - Krótszy czas oczekiwania na wynik
+  - Zrozumiałe wyjaśnienie diagnozy (LLM)
+
+---
+
+### Strumienie Przychodów (Revenue Streams)
+
+- **Abonament miesięczny (Per-Seat)**  
+  Opłata za konto lekarza
+
+- **Model wolumenowy (Usage-Based)**  
+  Opłata za liczbę analiz powyżej ustalonego limitu
+
+- **Wdrożenia On-Premise**  
+  Jednorazowa, wysoka opłata za instalację na infrastrukturze szpitala  
+  (dla podmiotów wymagających pełnej izolacji danych)
+
+---
+
+### Konkurencja
+
+- **Bezpośrednia**
+  - Startupy MedTech (np. Aidoc, Zebra Medical Vision)
+  - Skupienie na dużych szpitalach, wysokie koszty
+
+- **Pośrednia**
+  - Firmy teleradiologiczne (manualne opisy badań)
+
+**Przewaga (USP):**
+- Explainable AI (heatmapy, interpretowalność)
+- Interaktywny czat kontekstowy
+- Niska bariera wejścia (aplikacja webowa)
+
+---
+
+## 2. Strategia Marketingowa (Go-to-Market)
+
+Zaufanie jako kluczowa waluta w branży medycznej.
+
+---
+
+### Faza 1: Walidacja i Pilotaże (Miesiące 1–6)
+
+**Cel:**  
+Pozyskanie 3 partnerskich klinik do darmowego pilotażu.
+
+**Działania:**
+- Cold mailing do dyrektorów medycznych
+- Kontakty uczelniane i profesorskie
+- Oferta: darmowy pilot + feedback
+
+**Komunikat:**  
+> „Przetestuj asystenta AI za darmo i skróć czas opisu badań”
+
+---
+
+### Faza 2: Budowanie Autorytetu (Miesiące 6–12)
+
+- **Content Marketing**
+  - White Papers porównujące diagnozę z AI i bez AI
+
+- **LinkedIn**
+  - Targetowanie CMO i radiologów
+  - Publikacja case studies z pilotaży
+
+- **Konferencje Medyczne**
+  - Demo aplikacji (Streamlit)
+  - Targi innowacji medycznych
+
+> [СКРИНШОТ: Mapa interesariuszy / lejek sprzedażowy B2B]
+
+---
+
+## 3. Strategia Pozyskiwania Inwestorów (Fundraising)
+
+**Etap:** Pre-Seed  
+
+**Kapitał potrzebny na:**
+- certyfikację medyczną (CE/MDR),
+- serwery GPU,
+- obsługę prawną.
+
+---
+
+### Źródła Finansowania
+
+#### Granty Publiczne (Non-dilutive)
+- NCBR – „Szybka Ścieżka”
+- Fundusze UE (cyfryzacja ochrony zdrowia)
+
+#### Akceleratory MedTech
+- Mentoring + finansowanie (~50k EUR)
+- Oddanie 5–7% udziałów
+
+#### Business Angels
+- Lekarze-inwestorzy
+- Byli managerowie ochrony zdrowia
+
+---
+
+### Kluczowe Elementy Pitch Decku
+
+- **Problem:**  
+  „Lekarze toną w danych, pacjenci czekają tygodniami.”
+
+- **Rozwiązanie:**  
+  Działające MVP (demo > slajdy)
+
+- **Trakcja:**  
+  Wyniki pilotaży  
+  *np. „500 przeanalizowanych badań w klinice X”*
+
+- **Zespół:**  
+  Kompetencje AI/Backend + doradcy medyczni
+
+---
+
+## 4. Analiza SWOT
+
+### MOCNE STRONY (Strengths)
+- Działające MVP (FastAPI + Streamlit)
+- Nowoczesny stack (TorchXRayVision, LLM)
+- Niskie koszty operacyjne
+- Skalowalność chmurowa
+
+### SŁABE STRONY (Weaknesses)
+- Brak certyfikacji medycznej (CE/FDA)
+- Mały zespół (brak lekarza na full-time)
+- Ograniczony zbiór danych
+- Brak HL7/FHIR w MVP
+
+### SZANSE (Opportunities)
+- Starzejące się społeczeństwo
+- Braki kadrowe radiologów
+- Rosnąca akceptacja AI
+- Regulacje wymuszające cyfryzację
+
+### ZAGROŻENIA (Threats)
+- Duzi gracze (Siemens, GE)
+- Zaostrzenie regulacji (AI Act)
+- Odpowiedzialność prawna za błędy AI
+- Opór środowiska lekarskiego
+
+---
+
+## 5. Roadmapa Rozwoju (Timeline)
+
+### Q1 – Stabilizacja MVP (Obecnie)
+- Finalizacja Backend/Frontend
+- Testy bezpieczeństwa danych
+- Dokumentacja techniczna i użytkowa
+
+### Q2 – Pilotaż (Proof of Concept)
+- Wdrożenia testowe (bez decyzji klinicznych)
+- Zbieranie metryk (czas, trafność)
+- Feedback od lekarzy
+
+### Q3 – Certyfikacja & Seed
+- Audyt prawny (RODO, MDR)
+- Wnioski grantowe
+- Start certyfikacji CE
+
+### Q4 – Komercjalizacja v1.0
+- Uzyskanie certyfikatów
+- Pierwsze płatne wdrożenia
+- Rozbudowa zespołu (sprzedaż, support)
+
+> [СКРИНШОТ: Oś czasu z kamieniami milowymi]
