@@ -1,5 +1,3 @@
-# KROK 3: Definicja Problemu i Zakres MVP
-
 **Faza:** Product Definition
 **Status:** Zakończono (Wdrożono w MVP)
 
