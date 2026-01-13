@@ -1,4 +1,3 @@
-# KROK 5: Realizacja Backlogu i Plan Wykonania
 
 **Faza:** Development & Implementation  
 **Status:** W trakcie (Core MVP zrealizowane)
