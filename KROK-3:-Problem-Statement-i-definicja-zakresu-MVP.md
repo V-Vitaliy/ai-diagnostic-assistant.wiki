@@ -1,8 +1,6 @@
 **Faza:** Product Definition
 **Status:** Zakończono (Wdrożono w MVP)
 
-> **[СКРИНШОТ: Общая схема бизнес-логики приложения]**
-
 ## Problem Statement (Zaktualizowany)
 
 Lekarze tracą do 40% czasu wizyty na manualną analizę obrazów diagnostycznych, wprowadzanie danych do wielu niepołączonych systemów oraz tłumaczenie pacjentom skomplikowanej terminologii medycznej.
@@ -29,7 +27,7 @@ Poniższe funkcjonalności zostały zaimplementowane w wersji 1.0.
 * **Cel:** Zapewnienie, że dane medyczne są dostępne tylko dla uprawnionego personelu.
 * **Status w kodzie:** `auth.py`, `login_page.py`.
 
-> **[СКРИНШОТ: Экран входа в систему (Login Page)]**
+> **[СКРИНШОТ: Login Page]**
 
 ### 2. Cyfrowa Kartoteka Pacjenta (CRUD)
 
