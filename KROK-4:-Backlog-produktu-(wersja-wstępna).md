@@ -27,7 +27,7 @@ Priorytetem jest **balans między złożonością modeli AI a wydajnością apli
 
 ---
 
-## Priorytetyzacja Funkcji (MoSCoW)
+## Priorytetyzacja Funkcji (MSCW)
 
 ### MUST HAVE — MVP (zrealizowane w kodzie)
 
