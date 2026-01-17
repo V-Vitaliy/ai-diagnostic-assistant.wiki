@@ -84,7 +84,7 @@ Opis: Ekran wykonywania diagnozy.
 - Wizualizacja: obraz oryginalny vs heatmapa  
 - Sekcja czatu kontekstowego z asystentem AI  
 
-> [СКРИНШОТ]
+<img width=100% height=50% alt=" " src="https://github.com/user-attachments/assets/26795749-184f-40b2-9500-4460b7fd8d2c" />
 
 ---
 
