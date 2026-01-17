@@ -1,8 +1,6 @@
 **Faza:** Product Planning & Execution  
 **Status:** Zakończono (funkcje zaimplementowane w kodzie)
 
-> [СКРИНШОТ: Widok Kanban-boardu projektu w GitHub Projects lub Jira]
-
 ---
 
 ## Cel
@@ -46,7 +44,7 @@ Priorytetem jest **balans między złożonością modeli AI a wydajnością apli
 - **Czat Kontekstowy**  
   Asystent AI odpowiadający na podstawie analizy i danych pacjenta
 
-> [СКРИНШОТ: Backlog — tickety ze statusem **Done**]
+<img width=100% height=50% alt="Tablica Kanban z backlogiem zadań na GitHub Projects" src="https://github.com/user-attachments/assets/7fc62129-4d1e-4849-987a-cbe4a91b08e0" />
 
 ---
 
@@ -83,7 +81,7 @@ Wersja wdrożeniowa **v1.0** obejmuje zamknięty obieg danych:
 - **Inteligencja:** Computer Vision + LLM (chat, raporty)  
 - **Interfejs:** Streamlit (SPA)
 
-> [СКРИНШОТ: Struktura plików projektu — tree view]
+<img width=100% height=50% alt="Struktura plików w głównym repozytorium GitHub" src="https://github.com/user-attachments/assets/1ad03cc0-d388-4b78-8467-27fbf70bb979" />
 
 ---
 
