@@ -47,6 +47,17 @@ System AI Diagnostic Assistant integruje te kroki w jeden przepływ: **Analiza O
 * **Rozwiązanie w kodzie:** Endpoint `/analyze/` łączy wynik z obrazu z danymi z profilu pacjenta (`chronic_diseases`), tworząc spersonalizowany raport.
 
 ---
+## Persony i Grupa Docelowa
+Poniżej przedstawiono profile typowych użytkowników systemu, opracowane na etapie analizy.
+
+<img width=10% height=5% alt="Anna" src="https://github.com/user-attachments/assets/7fb13f3e-6a8f-4844-a224-7fe2708711e8" />
+*Profil głównego użytkownika - Radiolog Anna
+
+<img width=10% height=5% alt="Joanna" src="https://github.com/user-attachments/assets/e82c2005-4076-49e5-98a2-0da4e6242822" />
+*Profil odbiorcy wyników - Pacjentka Joanna
+
+---
+
 
 ## Scenariusze Użycia (User Stories)
 
