@@ -2,7 +2,7 @@
 
 **Wersja:** 1.0 (Draft Strategiczny)  
 **Status:** Planowanie Rynkowe  
-<img width="1200" height="700" alt="unnamed" src="https://github.com/user-attachments/assets/4651a4a5-2763-47e9-b845-f8e57593c8fb" />
+<img width=100% height=50% alt="Tabela Business Model Canvas dla projektu AI Diagnostic Assistant" src="https://github.com/user-attachments/assets/4651a4a5-2763-47e9-b845-f8e57593c8fb" />
 ---
 
 ## 1. Strategia Biznesowa (Business Strategy)
@@ -196,4 +196,4 @@ Pozyskanie 3 partnerskich klinik do darmowego pilotażu.
 - Rozbudowa zespołu (sprzedaż, support)
 
 
-<img width="1000" height="500" alt="unnamed" src="https://github.com/user-attachments/assets/4fb16163-72d0-439e-8d66-8d89a136db0e" />
+<img width=100% height=50% alt="Oś czasu rozwoju projektu podzielona na 4 kwartały" src="https://github.com/user-attachments/assets/4fb16163-72d0-439e-8d66-8d89a136db0e" />
