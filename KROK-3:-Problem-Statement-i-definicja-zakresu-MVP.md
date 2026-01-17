@@ -27,7 +27,8 @@ Poniższe funkcjonalności zostały zaimplementowane w wersji 1.0.
 * **Cel:** Zapewnienie, że dane medyczne są dostępne tylko dla uprawnionego personelu.
 * **Status w kodzie:** `auth.py`, `login_page.py`.
 
-> **[СКРИНШОТ: Login Page]**
+<img width=100% height=50% alt="Ekran logowania do systemu MediChat AI" src="https://github.com/user-attachments/assets/faeb1f30-29f0-4a94-9b6b-67ab426157c5" />
+
 
 ### 2. Cyfrowa Kartoteka Pacjenta (CRUD)
 
@@ -35,7 +36,8 @@ Poniższe funkcjonalności zostały zaimplementowane w wersji 1.0.
 * **Technologia:** PostgreSQL + JSONB (elastyczna struktura danych).
 * **Status w kodzie:** `patients.py`, tabela `patients`.
 
-> **[СКРИНШОТ: Список пациентов в Dashboard]**
+<img width=100% height=50% alt="Panel zarządzania pacjentami z opcją dodawania profilu" src="https://github.com/user-attachments/assets/0e4bdffb-62dd-4215-8323-f8f014aa1517" />
+
 
 ### 3. Zaawansowana Analiza Obrazowa
 
@@ -43,7 +45,8 @@ Poniższe funkcjonalności zostały zaimplementowane w wersji 1.0.
 * **Technologia:** PyTorch, TorchXRayVision, Grad-CAM.
 * **Status w kodzie:** `image_analysis.py`, endpoint `/analyze/`.
 
-> **[СКРИНШОТ: Результат анализа снимка с наложенной тепловой картой]**
+![Szczegółowa wizualizacja segmentacji tomografii komputerowej](https://github.com/user-attachments/assets/c82e7628-3763-4771-8fc6-005f3a1c2b46)
+
 
 ### 4. Inteligentny Asystent i Raportowanie
 
