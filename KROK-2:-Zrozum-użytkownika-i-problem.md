@@ -63,6 +63,11 @@ Poniższe scenariusze odpowiadają bezpośrednio zaimplementowanym funkcjom w ap
 2. Wyświetla procentowe prawdopodobieństwo patologii (np. Pneumonia: 85%).
 **Wartość:** Natychmiastowe potwierdzenie przypuszczeń lekarza, skrócenie czasu diagnozy.
 
+> **UX Note:** Podczas analizy obrazu (która może trwać od 5 do 15 sekund na CPU),
+> system wyświetla **pasek postępu (Progress Bar)** oraz komunikaty statusowe
+> (np. *"Ładowanie modelu...", "Segmentacja obrazu..."*).
+> Zapobiega to wrażeniu "zamrożenia" aplikacji i informuje użytkownika o czasie oczekiwania.
+
 <img width=100% height=50% alt=" (Wynik analizy obrazowej z wizualizacją Heatmap)" src="https://github.com/user-attachments/assets/dea92b3c-6c15-434a-8635-a674b834e98d" />
 
 
