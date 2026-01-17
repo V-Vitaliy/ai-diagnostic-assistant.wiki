@@ -1,7 +1,7 @@
 **Faza:** Problem Discovery & Definition
 **Status:** Zakończono (Dane zweryfikowane prototypem)
 
-<img width=100% height=50% alt="unnamed" src="https://github.com/user-attachments/assets/b30c9286-08af-474a-8abe-2f4a9f74cc5b" />
+<img width=100% height=50% alt="Diagram przepływu użytkownika od logowania do analizy" src="https://github.com/user-attachments/assets/b30c9286-08af-474a-8abe-2f4a9f74cc5b" />
 
 ## Cel
 
@@ -63,7 +63,8 @@ Poniższe scenariusze odpowiadają bezpośrednio zaimplementowanym funkcjom w ap
 2. Wyświetla procentowe prawdopodobieństwo patologii (np. Pneumonia: 85%).
 **Wartość:** Natychmiastowe potwierdzenie przypuszczeń lekarza, skrócenie czasu diagnozy.
 
-> **[СКРИНШОТ: Интерфейс анализа с загруженным снимком и результатами (Heatmap)]**
+<img width=100% height=50% alt=" (Wynik analizy obrazowej z wizualizacją Heatmap)" src="https://github.com/user-attachments/assets/dea92b3c-6c15-434a-8635-a674b834e98d" />
+
 
 ### Scenariusz B — Wyjaśnienie diagnozy pacjentowi (AI Chat)
 
@@ -73,7 +74,8 @@ Poniższe scenariusze odpowiadają bezpośrednio zaimplementowanym funkcjom w ap
 **Wynik systemu:** Asystent AI, mając kontekst analizy (`analysis_id`), generuje spersonalizowaną odpowiedź uwzględniającą historię chorób.
 **Wartość:** Zrozumiała komunikacja, zwiększenie zaufania pacjenta, oszczędność czasu na tłumaczenie.
 
-> **[СКРИНШОТ: Окно чата с ответом бота на медицинский вопрос]**
+<img width=100% height=50% alt="Okno czatu z asystentem AI wyjaśniającym diagnozę" src="https://github.com/user-attachments/assets/b83d7ebf-9fb1-4890-a0ce-1deead5e3824" />
+
 
 ### Scenariusz C — Zarządzanie kartoteką pacjenta (CRUD)
 
@@ -83,7 +85,7 @@ Poniższe scenariusze odpowiadają bezpośrednio zaimplementowanym funkcjom w ap
 **Wynik systemu:** Dane zostają zapisane w bazie PostgreSQL i są automatycznie pobierane przy każdej kolejnej analizie.
 **Wartość:** Bezpieczeństwo danych i ciągłość leczenia.
 
-> **[СКРИНШОТ: Форма создания профиля пациента]**
+<img width=100% height=50% alt="Widok kartoteki pacjentów w systemie" src="https://github.com/user-attachments/assets/d281df0d-d2f3-401d-91f1-0821edacb792" />
 
 ---
 
@@ -115,7 +117,8 @@ Zdefiniowane na podstawie obecnej architektury kodu:
 3. **Czas Odpowiedzi:** Generowanie wyniku analizy obrazu nie może przekraczać 10 sekund (wymuszone przez timeouty HTTP).
 4. **Separacja Odpowiedzialności:** Frontend nie przetwarza danych medycznych, służy jedynie do prezentacji (Logic in Backend).
 
-> **[СКРИНШОТ: Логи сервера]**
+![ (server's logs)](https://github.com/user-attachments/assets/07e386b4-d854-4822-9368-22c74f1053b9)
+
 
 ---
 
