@@ -3,7 +3,7 @@
 **Kurs:** Projekt interdyscyplinarny (semestr V)
 **Status:** W trakcie realizacji (Etap Wdrożenia i Dokumentacji)
 
-> **[СКРИНШОТ: главный баннер]**
+<img width=100% height=50% alt=" (Login window)" src="https://github.com/user-attachments/assets/361a6839-f2f8-4bd4-a581-27bd01db4536" />
 
 ## Szybkie Linki
 
@@ -102,7 +102,8 @@ Aplikacja kliencka implementuje architekturę Single Page Application (SPA) z za
 * **Session State Management:** Globalne zarządzanie stanem aplikacji (dane pacjenta, historia czatu, tokeny autoryzacyjne) w obiekcie `st.session_state`.
 * **Routing System:** Dynamiczne przełączanie widoków w oparciu o stan sesji (`page` variable).
 
-> **[СКРИНШОТ: Главная страница интерфейса]**
+<img width=100% height=50% alt=" (Główny panel lekarza z listą pacjentów w interfejsie Streamlit)" src="https://github.com/user-attachments/assets/0385b345-be68-416e-9f58-3c2022c70bbc" />
+
 
 ## 3. Backend (FastAPI)
 
