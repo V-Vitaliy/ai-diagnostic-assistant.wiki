@@ -51,7 +51,6 @@ System AI Diagnostic Assistant integruje te kroki w jeden przepływ: **Analiza O
 Poniżej przedstawiono profile typowych użytkowników systemu, opracowane na etapie analizy.
 
 <img width=100% height=50% alt="Profile" src="https://github.com/user-attachments/assets/03fe1690-d778-4b9b-85d1-dd22d075ba6f" />
-*Profil głównego użytkownikow
 
 ---
 
