@@ -50,11 +50,8 @@ System AI Diagnostic Assistant integruje te kroki w jeden przepływ: **Analiza O
 ## Persony i Grupa Docelowa
 Poniżej przedstawiono profile typowych użytkowników systemu, opracowane na etapie analizy.
 
-<img width=10% height=5% alt="Anna" src="https://github.com/user-attachments/assets/7fb13f3e-6a8f-4844-a224-7fe2708711e8" />
-*Profil głównego użytkownika - Radiolog Anna
-
-<img width=10% height=5% alt="Joanna" src="https://github.com/user-attachments/assets/e82c2005-4076-49e5-98a2-0da4e6242822" />
-*Profil odbiorcy wyników - Pacjentka Joanna
+<img width=100% height=50% alt="Profile" src="https://github.com/user-attachments/assets/03fe1690-d778-4b9b-85d1-dd22d075ba6f" />
+*Profil głównego użytkownikow
 
 ---
 
